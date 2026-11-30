@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Lịch Bóc Fun Fact</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;700&family=Dancing+Script:wght@600&display=swap">
+<style>
+/* Layout: one tear-off calendar sheet hanging from a binder strip, centered on a wall; controls below the sheet. */
+:root {
+  --wall: #e7ebef;
+  --paper: #fdfdfb;
+  --ink: #1d2a3a;
+  --muted: #5c6878;
+  --red: #c8202f;
+  --blue: #1f4f8f;
+  --line: #d5dbe2;
+  --tint: #eef2f7;
+  --binder: #2b3442;
+  --sun: #f4b73e; --leaf: #5aae74; --pink: #f29ab2; --sky: #7db3e3; --sand: #e9c98a; --eye: #1d2a3a;
+  --gray: #b9c2cc; --brown: #c58f5e;
+  --display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --hand: "Dancing Script", "Segoe Script", cursive;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --wall: #12161c; --paper: #1e242d; --ink: #e8ecf1; --muted: #9aa5b3;
+    --red: #ff5a64; --blue: #7fb0ff; --line: #333c48; --tint: #262e39; --binder: #0a0d11;
+    --sun: #e3a838; --leaf: #4f9e67; --pink: #e0849f; --sky: #6a9fd0; --sand: #cfae70; --eye: #10151b;
+    --gray: #7f8b99; --brown: #a87a4f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --wall: #12161c; --paper: #1e242d; --ink: #e8ecf1; --muted: #9aa5b3;
+  --red: #ff5a64; --blue: #7fb0ff; --line: #333c48; --tint: #262e39; --binder: #0a0d11;
+  --sun: #e3a838; --leaf: #4f9e67; --pink: #e0849f; --sky: #6a9fd0; --sand: #cfae70; --eye: #10151b;
+  --gray: #7f8b99; --brown: #a87a4f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--wall); color: var(--ink); font-family: var(--body);
+  font-size: 16px; line-height: 1.6;
+  padding-block: 32px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+.calendar { position: relative; }
+.binder {
+  height: 34px; background: var(--binder); border-radius: 6px 6px 0 0;
+  display: flex; justify-content: center; align-items: center; gap: 70px;
+}
+.binder span { width: 12px; height: 12px; border-radius: 50%; background: var(--wall); }
+.sheet {
+  background: var(--paper); border: 1px solid var(--line); border-top: none;
+  padding: 18px 22px 22px; position: relative;
+  box-shadow: 0 10px 0 -5px var(--paper), 0 10px 0 -4px var(--line), 0 18px 30px -18px rgba(0,0,0,.35);
+  transform-origin: top center;
+}
+.sheet.tear { animation: tear .45s ease-in forwards; }
+.sheet.drop { animation: drop .35s ease-out; }
+@keyframes tear { to { transform: rotate(-6deg) translateY(40px); opacity: 0; } }
+@keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .sheet.tear, .sheet.drop { animation: none; } }
+.top { display: flex; justify-content: space-between; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.day {
+  font-family: var(--display); font-size: clamp(110px, 34vw, 150px); line-height: 1;
+  text-align: center; color: var(--blue); margin: 8px 0 0; font-variant-numeric: tabular-nums;
+}
+.sheet.sunday .day, .sheet.sunday .weekday { color: var(--red); }
+.weekday { text-align: center; font-weight: 700; font-size: 20px; color: var(--blue); letter-spacing: .02em; }
+.rule { border: none; border-top: 1px dashed var(--line); margin: 18px 0; }
+.label { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.chip { font-size: 12px; font-weight: 500; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); }
+.fact { font-size: 20px; line-height: 1.5; font-weight: 500; margin: 10px 0 0; text-wrap: pretty; }
+.why { margin-top: 16px; background: var(--tint); border-radius: 8px; padding: 12px 14px; }
+.why h2 { margin: 0 0 4px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+.why p { margin: 0; font-size: 15.5px; line-height: 1.65; text-wrap: pretty; }
+.wish { margin: 18px 0 0; padding-top: 14px; border-top: 1px dashed var(--line); text-align: center; }
+.wish .eyebrow { display: block; margin-bottom: 2px; }
+.wish p { margin: 0; font-family: var(--hand); font-weight: 600; font-size: 24px; line-height: 1.35; color: var(--red); text-wrap: balance; }
+.num { margin-top: 14px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+button, select {
+  font: inherit; font-size: 14px; font-weight: 500; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px 8px; cursor: pointer;
+}
+button:hover, select:hover { border-color: var(--muted); }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+button:disabled { opacity: .5; cursor: default; }
+button.primary { background: var(--red); color: #fff; border-color: var(--red); }
+.row2 { display: flex; gap: 8px; flex-wrap: wrap; }
+.row2 > * { flex: 1 1 140px; min-width: 0; }
+.status { min-height: 20px; text-align: center; font-size: 13px; color: var(--muted); }
+
+/* Hình vẽ */
+.art { display: flex; justify-content: center; margin: -6px 0 8px; }
+.art svg { width: 132px; height: 132px; overflow: visible; transform: rotate(var(--tilt, 0deg)); animation: bob 3.2s ease-in-out infinite; }
+@keyframes bob { 50% { translate: 0 -5px; } }
+@media (prefers-reduced-motion: reduce) { .art svg { animation: none; } }
+.art svg * { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.art .f-pink { fill: var(--pink); } .art .f-sky { fill: var(--sky); } .art .f-sun { fill: var(--sun); }
+.art .f-leaf { fill: var(--leaf); } .art .f-red { fill: var(--red); } .art .f-sand { fill: var(--sand); }
+.art .f-paper { fill: var(--paper); } .art .f-gray { fill: var(--gray); } .art .f-brown { fill: var(--brown); } .art .f-dark { fill: var(--eye); }
+.art .nos { stroke: none; }
+.art .eye { fill: var(--eye); stroke: none; } .art .shine { fill: #fff; stroke: none; }
+.art .blush { fill: var(--red); opacity: .35; stroke: none; } .art .shade { fill: var(--eye); opacity: .14; stroke: none; }
+.art .tent { stroke: var(--pink); stroke-width: 8; } .art .ring { stroke: var(--sun); stroke-width: 5; }
+.art .ray { stroke: var(--sun); stroke-width: 6; } .art .flake { stroke: var(--sky); stroke-width: 5; }
+.art .stripe { stroke: var(--eye); stroke-width: 7; } .art .stem { stroke: var(--leaf); stroke-width: 5; }
+.art .arc { stroke-width: 8; }
+.art .ribbon { stroke: var(--red); } .art .steam { stroke: var(--muted); } .art .thin { stroke-width: 2; opacity: .55; }
+.art .txt { fill: var(--eye); stroke: none; font: 700 24px var(--body); } .art .big { font-size: 28px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="calendar">
+    <div class="binder" aria-hidden="true"><span></span><span></span></div>
+    <article class="sheet" id="sheet" aria-live="polite">
+      <div class="top"><span id="month">Tháng</span><span id="year">2026</span></div>
+      <div class="day" id="day">30</div>
+      <div class="weekday" id="weekday">Thứ Hai</div>
+      <hr class="rule">
+      <div class="art" id="art" aria-hidden="true"></div>
+      <div class="label"><span class="eyebrow" id="eyebrow">Fun fact hôm nay</span><span class="chip" id="cat">…</span></div>
+      <p class="fact" id="fact">Đang tải fact của hôm nay…</p>
+      <div class="why"><h2>Vì sao vậy?</h2><p id="detail">…</p></div>
+      <div class="wish"><span class="eyebrow">Lời chúc hôm nay</span><p id="wish">Chúc bạn một ngày thật nhiều niềm vui!</p></div>
+    </article>
+  </div>
+
+  <div class="controls">
+    <button id="prev" type="button">← Hôm qua</button>
+    <button id="today" type="button">Hôm nay</button>
+    <button id="next" type="button">Ngày mai →</button>
+  </div>
+  <div class="row2">
+    <button id="random" class="primary" type="button">Bóc thêm một tờ</button>
+    <button id="copy" type="button">Sao chép</button>
+  </div>
+  <div class="status" id="status"></div>
+</div>
+
+<script>
+// ───────── Hình vẽ ─────────
+const svg = inner => `<svg viewBox="0 0 120 120">${inner}</svg>`;
+const smile = (x, y, w = 6) => `<path d="M${x - w} ${y} Q${x} ${y + w} ${x + w} ${y}"/>`;
+const eyes = (x1, x2, y, r = 5) => `<circle class="eye" cx="${x1}" cy="${y}" r="${r}"/><circle class="eye" cx="${x2}" cy="${y}" r="${r}"/><circle class="shine" cx="${x1 + r * .4}" cy="${y - r * .4}" r="${r * .32}"/><circle class="shine" cx="${x2 + r * .4}" cy="${y - r * .4}" r="${r * .32}"/>`;
+const blush = (x1, x2, y) => `<ellipse class="blush" cx="${x1}" cy="${y}" rx="5" ry="3"/><ellipse class="blush" cx="${x2}" cy="${y}" rx="5" ry="3"/>`;
+const face = (x1, x2, y, r = 5) => eyes(x1, x2, y, r) + blush(x1 - 8, x2 + 8, y + 9) + smile((x1 + x2) / 2, y + 9, r + 1);
+const spark = (x, y, s = 1) => `<path class="f-sun" d="M${x} ${y - 7 * s} l${2 * s} ${5 * s} ${5 * s} ${2 * s} -${5 * s} ${2 * s} -${2 * s} ${5 * s} -${2 * s} -${5 * s} -${5 * s} -${2 * s} ${5 * s} -${2 * s}z"/>`;
+const around = (n, fn) => Array.from({ length: n }, (_, k) => fn(k * 360 / n)).join("");
+
+const ART = {
+  // Động vật
+  octopus: `<path class="tent" d="M42 70 C38 88 26 88 22 100"/><path class="tent" d="M53 72 C52 90 44 96 46 108"/><path class="tent" d="M67 72 C68 90 76 96 74 108"/><path class="tent" d="M78 70 C82 88 94 88 98 100"/>
+    <path class="f-pink" d="M30 56 C28 22 92 22 90 56 C89 68 82 74 76 74 L44 74 C38 74 31 68 30 56Z"/>${face(49, 71, 52)}`,
+  cat: `<path class="f-sun" d="M28 50 L32 18 L50 36 H70 L88 18 L92 50 C96 82 80 98 60 98 C40 98 24 82 28 50Z"/><path class="f-pink nos" d="M35 28 L38 42 L46 37Z M85 28 L82 42 L74 37Z"/>
+    ${eyes(47, 73, 58)}<path class="f-pink" d="M56 67 H64 L60 72Z"/><path d="M60 72 Q55 78 50 74 M60 72 Q65 78 70 74"/><path class="thin" d="M18 62 L40 66 M18 72 L40 71 M102 62 L80 66 M102 72 L80 71"/>`,
+  dog: `<path class="f-brown" d="M32 32 C14 34 12 66 24 74 C32 62 36 50 42 40Z"/><path class="f-brown" d="M88 32 C106 34 108 66 96 74 C88 62 84 50 78 40Z"/>
+    <path class="f-sand" d="M36 40 C36 22 84 22 84 40 L88 70 C88 90 74 100 60 100 C46 100 32 90 32 70Z"/>${eyes(48, 72, 56)}<ellipse class="eye" cx="60" cy="70" rx="7" ry="5"/><path d="M60 75 V80 M51 80 Q60 88 69 80"/><path class="f-pink" d="M56 84 Q60 94 64 84"/>`,
+  fish: `<circle cx="14" cy="36" r="3"/><circle cx="22" cy="22" r="4"/><path class="f-sun" d="M86 60 L108 40 V80Z"/><path class="f-sky" d="M12 60 C28 28 76 28 92 60 C76 92 28 92 12 60Z"/>
+    <path class="thin" d="M54 44 Q62 60 54 76"/>${eyes(32, 32, 56)}<path d="M22 68 Q27 72 32 68"/><ellipse class="blush" cx="40" cy="66" rx="5" ry="3"/>`,
+  whale: `<path class="steam" d="M44 34 Q38 20 30 18 M44 34 V14 M44 34 Q50 20 58 18"/><path class="f-sky" d="M92 66 C100 62 104 54 112 50 C110 60 112 68 116 76 C108 76 100 74 92 74Z"/>
+    <path class="f-sky" d="M12 70 C12 46 40 36 64 40 C86 44 96 60 96 72 C96 88 70 94 48 94 C26 94 12 86 12 70Z"/><path class="thin" d="M20 80 Q50 90 86 80"/>${eyes(34, 34, 62, 4)}<path d="M26 72 Q34 78 42 72"/><ellipse class="blush" cx="48" cy="70" rx="5" ry="3"/>`,
+  bird: `<path d="M56 32 Q54 22 62 20 M58 32 Q64 24 70 28"/><path d="M48 94 V104 M43 104 H53 M68 94 V104 M63 104 H73"/><circle class="f-sun" cx="58" cy="64" r="32"/>
+    <path d="M88 58 Q98 66 90 78"/>${eyes(48, 68, 58)}<path class="f-red" d="M53 66 H63 L58 74Z"/>${blush(40, 76, 70)}`,
+  penguin: `<path class="f-sun" d="M42 104 h12 l-6 6z M66 104 h12 l-6 6z"/><path d="M31 58 Q16 72 26 88 M89 58 Q104 72 94 88"/>
+    <path class="f-dark" d="M60 14 C36 14 30 40 30 64 C30 92 42 106 60 106 C78 106 90 92 90 64 C90 40 84 14 60 14Z"/><path class="f-paper" d="M60 60 C46 60 42 74 42 82 C42 98 50 104 60 104 C70 104 78 98 78 82 C78 74 74 60 60 60Z"/>
+    <circle class="f-paper nos" cx="50" cy="40" r="9"/><circle class="f-paper nos" cx="70" cy="40" r="9"/>${eyes(50, 70, 41, 4)}<path class="f-sun" d="M54 50 L66 50 L60 58Z"/>`,
+  owl: `<path class="f-brown" d="M28 40 L34 16 L48 30 H72 L86 16 L92 40 C98 76 84 104 60 104 C36 104 22 76 28 40Z"/><ellipse class="f-sand" cx="60" cy="82" rx="20" ry="18"/>
+    <path class="thin" d="M50 78 q5 5 10 0 q5 5 10 0 M50 90 q5 5 10 0 q5 5 10 0"/><circle class="f-paper" cx="46" cy="48" r="12"/><circle class="f-paper" cx="74" cy="48" r="12"/>${eyes(46, 74, 48)}<path class="f-sun" d="M55 58 L65 58 L60 66Z"/>`,
+  bee: `<ellipse class="f-paper" cx="50" cy="36" rx="12" ry="17" transform="rotate(-20 50 36)"/><ellipse class="f-paper" cx="72" cy="34" rx="12" ry="17" transform="rotate(20 72 34)"/>
+    <path d="M38 48 Q32 32 24 32 M46 44 Q46 28 40 22"/><path d="M94 66 L106 66"/><ellipse class="f-sun" cx="60" cy="66" rx="34" ry="26"/><path class="stripe" d="M66 42 Q73 66 66 90 M82 47 Q89 66 82 85"/>
+    ${eyes(38, 52, 62, 4)}${smile(45, 72, 4)}<ellipse class="blush" cx="32" cy="72" rx="4" ry="2.5"/>`,
+  butterfly: `<path class="f-pink" d="M58 58 C40 22 10 28 16 52 C20 64 40 64 58 62Z"/><path class="f-pink" d="M62 58 C80 22 110 28 104 52 C100 64 80 64 62 62Z"/>
+    <path class="f-sky" d="M58 64 C40 66 22 78 30 92 C40 104 56 88 58 70Z"/><path class="f-sky" d="M62 64 C80 66 98 78 90 92 C80 104 64 88 62 70Z"/><circle class="f-paper" cx="34" cy="46" r="5"/><circle class="f-paper" cx="86" cy="46" r="5"/>
+    <path d="M57 31 Q52 18 44 16 M63 31 Q68 18 76 16"/><ellipse class="f-brown" cx="60" cy="68" rx="6" ry="24"/><circle class="f-brown" cx="60" cy="38" r="9"/>${eyes(56, 64, 37, 2.5)}`,
+  ant: `<path d="M48 70 L36 88 M54 72 L50 92 M66 72 L70 92 M72 70 L84 88"/><ellipse class="f-red" cx="88" cy="62" rx="20" ry="16"/><ellipse class="f-red" cx="62" cy="64" rx="10" ry="9"/>
+    <path d="M30 42 Q24 26 14 24 M42 40 Q46 24 56 20"/><circle class="f-red" cx="36" cy="58" r="18"/>${eyes(29, 43, 56, 4)}${smile(36, 64, 4)}`,
+  snail: `<path d="M22 58 L16 40 M30 58 L34 40"/><circle class="eye" cx="16" cy="38" r="4"/><circle class="eye" cx="34" cy="38" r="4"/><path class="f-sand" d="M12 96 Q12 86 22 86 H98 Q108 86 108 96Z"/>
+    <path class="f-sand" d="M18 90 C14 72 16 58 26 56 C36 56 36 70 36 88"/><path d="M22 70 Q26 74 30 70"/><circle class="f-pink" cx="70" cy="60" r="28"/>
+    <path class="thin" d="M70 60 m0 -4 a4 4 0 1 1 -4 4 a8 8 0 1 1 8 8 a12 12 0 1 1 -12 -12 a16 16 0 1 1 16 16"/>`,
+  turtle: `<ellipse class="f-leaf" cx="34" cy="88" rx="10" ry="7"/><ellipse class="f-leaf" cx="82" cy="88" rx="10" ry="7"/><path d="M16 80 L8 84"/><circle class="f-leaf" cx="100" cy="68" r="14"/>
+    <circle class="eye" cx="104" cy="64" r="3.5"/><path d="M98 74 Q103 78 108 74"/><path class="f-brown" d="M16 84 C16 50 36 34 58 34 C80 34 98 50 98 84Z"/>
+    <path class="thin" d="M42 84 L46 58 L70 58 L74 84 M46 58 L58 38 L70 58 M30 68 H46 M70 68 H86"/>`,
+  frog: `<path class="f-leaf" d="M14 76 C14 50 36 44 60 44 C84 44 106 50 106 76 C106 96 84 102 60 102 C36 102 14 96 14 76Z"/><circle class="f-leaf" cx="40" cy="40" r="15"/><circle class="f-leaf" cx="80" cy="40" r="15"/>
+    <circle class="f-paper" cx="40" cy="38" r="9"/><circle class="f-paper" cx="80" cy="38" r="9"/>${eyes(40, 80, 38)}<path d="M36 70 Q60 88 84 70"/>${blush(26, 94, 74)}`,
+  elephant: `<ellipse class="f-gray" cx="28" cy="54" rx="22" ry="26"/><ellipse class="f-gray" cx="92" cy="54" rx="22" ry="26"/><ellipse class="f-pink nos" cx="28" cy="56" rx="11" ry="15"/><ellipse class="f-pink nos" cx="92" cy="56" rx="11" ry="15"/>
+    <path class="f-gray" d="M36 52 C36 22 84 22 84 52 C84 66 76 72 70 76 C68 88 72 98 80 100 C82 108 70 110 64 102 C58 94 56 84 54 76 C42 72 36 64 36 52Z"/>${eyes(50, 70, 50)}${blush(42, 78, 62)}`,
+  giraffe: `<path class="f-sun" d="M48 112 V58 H68 V112Z"/><circle class="f-brown nos" cx="56" cy="78" r="5"/><circle class="f-brown nos" cx="62" cy="96" r="4"/><circle class="f-brown nos" cx="53" cy="104" r="3"/>
+    <path d="M48 28 V14 M68 28 V14"/><circle class="f-brown" cx="48" cy="12" r="4"/><circle class="f-brown" cx="68" cy="12" r="4"/><path class="f-sun" d="M36 34 L20 28 L34 44Z M82 34 L98 28 L84 44Z"/>
+    <path class="f-sun" d="M34 42 C34 26 84 26 84 42 C86 56 76 64 58 64 C42 64 34 56 34 42Z"/><ellipse class="f-sand nos" cx="58" cy="54" rx="14" ry="7"/>${eyes(48, 68, 40)}<circle class="eye" cx="54" cy="54" r="1.6"/><circle class="eye" cx="62" cy="54" r="1.6"/>`,
+  bear: `<circle class="f-paper" cx="32" cy="34" r="13"/><circle class="f-paper" cx="88" cy="34" r="13"/><circle class="f-pink nos" cx="32" cy="34" r="6"/><circle class="f-pink nos" cx="88" cy="34" r="6"/>
+    <circle class="f-paper" cx="60" cy="64" r="36"/><ellipse class="f-sand" cx="60" cy="78" rx="15" ry="11"/><ellipse class="eye" cx="60" cy="73" rx="6" ry="4"/><path d="M60 77 V81 M54 83 Q60 87 66 83"/>${eyes(46, 74, 58)}${blush(36, 84, 74)}`,
+  // Vũ trụ
+  planet: `${spark(98, 16)}${spark(18, 96, .7)}<ellipse class="ring" cx="60" cy="62" rx="48" ry="12" transform="rotate(-18 60 62)"/><circle class="f-sky" cx="60" cy="62" r="27"/>
+    <path class="ring" d="M12 62 A48 12 0 0 0 108 62" transform="rotate(-18 60 62)"/>${eyes(51, 69, 58)}${smile(60, 67)}`,
+  moon: `${spark(98, 20)}${spark(20, 26, .7)}${spark(100, 92, .6)}<circle class="f-sand" cx="60" cy="62" r="40"/><circle class="thin" cx="82" cy="46" r="7"/><circle class="thin" cx="80" cy="82" r="5"/><circle class="thin" cx="36" cy="84" r="4"/>
+    <path d="M40 60 Q46 65 52 60 M60 60 Q66 65 72 60"/>${blush(38, 74, 70)}${smile(56, 72, 5)}`,
+  sun: `<path class="ray" d="M60 8 V20 M60 100 V112 M8 60 H20 M100 60 H112 M23 23 L32 32 M88 88 L97 97 M97 23 L88 32 M23 97 L32 88"/><circle class="f-sun" cx="60" cy="60" r="32"/>${face(50, 70, 56)}`,
+  star: `${spark(18, 20, .7)}${spark(104, 96, .6)}<path class="f-sun" d="M60 12 L73 44 L108 46 L81 68 L90 104 L60 84 L30 104 L39 68 L12 46 L47 44Z"/>${face(52, 68, 58, 4)}`,
+  rocket: `<path class="f-sun" d="M48 92 Q60 120 72 92Z"/><path class="f-red" d="M53 92 Q60 108 67 92Z"/><path class="f-red" d="M44 64 L26 92 L46 90Z"/><path class="f-red" d="M76 64 L94 92 L74 90Z"/>
+    <path class="f-paper" d="M60 8 C82 24 82 60 76 92 H44 C38 60 38 24 60 8Z"/><path class="f-red" d="M60 8 C68 14 72 20 75 28 H45 C48 20 52 14 60 8Z"/><circle class="f-sky" cx="60" cy="52" r="12"/>${eyes(55, 65, 50, 2.6)}${smile(60, 56, 3)}${spark(100, 30, .7)}${spark(18, 50, .6)}`,
+  comet: `<path class="ray" d="M64 52 L14 22 M60 64 L8 54 M72 46 L46 8"/><circle class="f-sun" cx="78" cy="72" r="24"/>${face(70, 86, 68, 4)}${spark(30, 96, .7)}`,
+  earth: `<circle class="f-sky" cx="60" cy="60" r="40"/><path class="f-leaf" d="M34 36 C44 28 56 32 54 42 C52 50 42 48 38 56 C34 62 26 60 24 54 C22 46 28 40 34 36Z"/>
+    <path class="f-leaf" d="M72 76 C80 68 94 72 96 80 C92 92 82 96 74 92 C68 88 68 82 72 76Z"/><path class="f-leaf" d="M72 26 C80 24 88 30 84 36 C78 38 72 34 72 26Z"/>${face(50, 70, 62, 4)}`,
+  // Cơ thể
+  heart: `<path class="steam" d="M6 64 H18 L24 52 L30 76 L36 64"/><path class="steam" d="M84 64 H92 L98 52 L104 76 L110 64 H116"/>
+    <path class="f-red" d="M60 100 C22 76 18 42 40 38 C51 36 57 43 60 50 C63 43 69 36 80 38 C102 42 98 76 60 100Z"/>${eyes(50, 70, 60)}${smile(60, 70)}`,
+  brain: `<path class="f-pink" d="M30 70 C18 66 18 46 30 42 C30 28 46 22 56 30 C64 20 82 24 84 36 C98 38 102 56 92 64 C98 76 86 90 74 86 C68 96 50 96 46 86 C34 90 24 80 30 70Z"/>
+    <path class="thin" d="M60 30 V44 M40 40 Q46 36 50 42 M70 38 Q76 34 82 40 M60 84 V90"/>${face(48, 72, 58)}${spark(104, 18, .8)}`,
+  eye: `<path d="M30 38 L24 28 M45 30 L43 18 M60 28 V16 M75 30 L77 18 M90 38 L96 28"/><path class="f-paper" d="M10 62 Q60 16 110 62 Q60 108 10 62Z"/><circle class="f-sky" cx="60" cy="62" r="20"/>
+    <circle class="eye" cx="60" cy="62" r="9"/><circle class="shine" cx="66" cy="56" r="4"/>`,
+  tooth: `${spark(100, 22)}${spark(18, 30, .6)}<path class="f-paper" d="M30 30 C30 16 50 16 60 24 C70 16 90 16 90 30 C92 50 86 62 84 80 C82 100 72 104 68 92 L64 78 C62 72 58 72 56 78 L52 92 C48 104 38 100 36 80 C34 62 28 50 30 30Z"/>${face(48, 72, 44)}`,
+  bone: `<circle class="f-paper" cx="26" cy="48" r="11"/><circle class="f-paper" cx="26" cy="72" r="11"/><circle class="f-paper" cx="94" cy="48" r="11"/><circle class="f-paper" cx="94" cy="72" r="11"/>
+    <rect class="f-paper nos" x="24" y="50" width="72" height="20"/><path d="M36 50 H84 M36 70 H84"/>${eyes(52, 68, 57, 3.5)}${smile(60, 63, 4)}`,
+  // Khoa học
+  flask: `<circle cx="64" cy="12" r="3"/><circle cx="72" cy="4" r="2"/><path class="f-leaf" d="M42 70 L32 90 Q29 98 37 98 H83 Q91 98 88 90 L78 70Z"/>
+    <path d="M52 22 V50 L32 90 Q29 98 37 98 H83 Q91 98 88 90 L68 50 V22"/><path d="M46 22 H74"/><path class="thin" d="M56 36 H64"/>${eyes(52, 68, 82)}${smile(60, 89)}`,
+  magnet: `<path class="ray" d="M38 12 V4 M30 14 L24 8 M82 12 V4 M90 14 L96 8"/><path class="f-red" d="M26 20 H50 V64 Q50 76 60 76 Q70 76 70 64 V20 H94 V64 Q94 102 60 102 Q26 102 26 64Z"/>
+    <path class="f-paper" d="M26 20 H50 V36 H26Z M70 20 H94 V36 H70Z"/>${eyes(50, 70, 87, 3.5)}${smile(60, 93, 4)}`,
+  lightning: `<path class="f-sun" d="M64 50 L44 82 H60 L52 114 L84 72 H67 L76 50Z"/><path class="f-paper" d="M24 58 C10 58 10 38 26 36 C28 20 50 16 58 28 C66 16 90 20 90 36 C106 36 106 58 92 58Z"/>${face(48, 70, 40, 4)}`,
+  drop: `<path class="f-sky" d="M60 12 C60 12 26 54 26 74 C26 94 42 106 60 106 C78 106 94 94 94 74 C94 54 60 12 60 12Z"/><ellipse class="shine" cx="40" cy="70" rx="4" ry="9"/>${face(50, 70, 74)}`,
+  snowflake: `${around(6, a => `<path class="flake" d="M60 60 V12 M50 22 L60 32 L70 22" transform="rotate(${a} 60 60)"/>`)}<circle class="f-paper" cx="60" cy="60" r="18"/>${eyes(54, 66, 58, 3)}${smile(60, 64, 3.5)}`,
+  rainbow: `<path class="arc" style="stroke:var(--red)" d="M14 88 A46 46 0 0 1 106 88"/><path class="arc" style="stroke:var(--sun)" d="M22 88 A38 38 0 0 1 98 88"/>
+    <path class="arc" style="stroke:var(--leaf)" d="M30 88 A30 30 0 0 1 90 88"/><path class="arc" style="stroke:var(--sky)" d="M38 88 A22 22 0 0 1 82 88"/>
+    <path class="f-paper" d="M4 96 C4 86 14 84 18 88 C20 78 36 80 36 90 C42 90 42 102 34 102 H10 C4 102 4 96 4 96Z"/><path class="f-paper" d="M84 96 C84 86 94 84 98 88 C100 78 116 80 116 90 C120 92 120 102 114 102 H90 C84 102 84 96 84 96Z"/>
+    ${eyes(16, 26, 93, 2)}${eyes(96, 106, 93, 2)}`,
+  gem: `${spark(100, 18)}${spark(20, 92, .7)}<path class="f-sky" d="M28 40 L44 22 H76 L92 40 L60 102Z"/><path class="thin" d="M28 40 H92 M44 22 L52 40 L60 102 L68 40 L76 22 M52 40 L60 22 L68 40"/>
+    <path class="f-paper nos" d="M48 50 h24 l-12 22z" opacity=".55"/>${eyes(53, 67, 54, 3)}${smile(60, 60, 3)}`,
+  cloud: `<path class="f-paper" d="M26 84 C10 84 8 62 24 58 C22 40 44 32 54 44 C60 28 86 28 90 48 C106 48 110 70 98 80 C96 84 92 84 90 84Z"/>${face(50, 72, 62)}
+    <path class="flake" d="M40 96 V104 M60 96 V108 M80 96 V104"/>`,
+  // Thực vật
+  sprout: `<path d="M60 74 V44"/><path class="f-leaf" d="M60 54 C46 56 32 46 34 30 C50 30 60 40 60 54Z"/><path class="f-leaf" d="M60 46 C66 32 80 24 92 30 C90 46 74 50 60 46Z"/>
+    <path class="f-pink" d="M34 74 H86 L80 106 H40Z"/><path d="M28 74 H92"/>${eyes(52, 68, 86)}${smile(60, 94)}`,
+  tree: `<path class="f-brown" d="M52 70 L50 108 H70 L68 70Z"/><path class="f-leaf" d="M60 12 C78 12 86 26 84 36 C98 40 100 62 88 70 C86 82 70 86 60 80 C50 86 34 82 32 70 C20 62 22 40 36 36 C34 26 42 12 60 12Z"/>
+    <circle class="f-red" cx="38" cy="56" r="4"/><circle class="f-red" cx="84" cy="50" r="4"/><circle class="f-red" cx="70" cy="22" r="4"/>${face(50, 70, 50)}`,
+  flower: `<path class="stem" d="M60 76 V114"/><path class="f-leaf" d="M60 98 C70 86 84 86 90 90 C82 102 68 102 60 98Z"/>${around(10, a => `<ellipse class="f-sun" cx="60" cy="24" rx="9" ry="15" transform="rotate(${a} 60 48)"/>`)}
+    <circle class="f-brown" cx="60" cy="48" r="17"/>${eyes(54, 66, 45, 3)}${smile(60, 52, 4)}`,
+  lotus: `<path class="steam" d="M6 104 Q18 98 30 104 T54 104 T78 104 T102 104 T114 104"/><ellipse class="f-leaf" cx="60" cy="92" rx="44" ry="10"/>
+    <path class="f-pink" d="M60 86 C38 84 22 66 24 46 C42 50 56 64 60 86Z"/><path class="f-pink" d="M60 86 C82 84 98 66 96 46 C78 50 64 64 60 86Z"/><path class="f-pink" d="M60 20 C78 38 78 70 60 88 C42 70 42 38 60 20Z"/>${eyes(54, 66, 56, 3)}${smile(60, 63, 4)}`,
+  leaf: `<path class="f-leaf" d="M18 102 C14 52 48 16 104 16 C104 72 70 106 18 102Z"/><path class="thin" d="M18 102 L46 74"/>${face(60, 78, 52)}`,
+  mushroom: `<path class="f-paper" d="M46 64 C44 84 42 98 46 106 H74 C78 98 76 84 74 64Z"/><path class="f-red" d="M10 66 C10 34 34 14 60 14 C86 14 110 34 110 66Z"/>
+    <circle class="f-paper nos" cx="34" cy="44" r="7"/><circle class="f-paper nos" cx="62" cy="30" r="6"/><circle class="f-paper nos" cx="88" cy="48" r="7"/>${eyes(53, 67, 80, 3.5)}${smile(60, 87, 4)}`,
+  // Thực phẩm
+  bowl: `<path class="steam" d="M44 40 Q38 32 44 24 Q50 16 44 8"/><path class="steam" d="M60 38 Q54 30 60 22 Q66 14 60 6"/><path d="M72 58 L104 18"/><path d="M80 60 L112 26"/>
+    <path class="thin" d="M30 58 Q42 48 54 58 Q66 48 78 58 Q86 50 92 58"/><path class="f-sky" d="M16 60 H104 Q102 104 60 104 Q18 104 16 60Z"/>${face(50, 70, 76)}`,
+  coffee: `<path class="steam" d="M46 34 Q40 26 46 18 Q52 10 46 4"/><path class="steam" d="M64 34 Q58 26 64 18 Q70 10 64 4"/><path d="M88 54 C106 54 106 82 88 82"/>
+    <path class="f-paper" d="M24 44 H88 V76 C88 94 76 102 56 102 C36 102 24 94 24 76Z"/><ellipse class="f-brown" cx="56" cy="44" rx="32" ry="6"/><path d="M12 108 H100"/>${face(46, 66, 68)}`,
+  honey: `<path class="f-sun" d="M28 44 C22 52 22 96 30 104 H90 C98 96 98 52 92 44Z"/><rect class="f-brown" x="30" y="30" width="60" height="16" rx="4"/><path class="f-sun" d="M42 46 V56 a4 4 0 0 0 8 0 V46Z"/>
+    <rect class="f-paper" x="40" y="62" width="40" height="28" rx="4"/>${eyes(52, 68, 72, 3)}${smile(60, 79, 4)}`,
+  apple: `<path d="M60 34 Q60 22 66 14"/><path class="f-leaf" d="M64 24 C72 12 88 14 90 18 C84 28 72 30 64 24Z"/><path class="f-red" d="M60 34 C44 22 18 30 20 60 C22 90 42 106 60 98 C78 106 98 90 100 60 C102 30 76 22 60 34Z"/>
+    <ellipse class="shine" cx="36" cy="52" rx="4" ry="8" opacity=".7"/>${eyes(48, 72, 62)}${smile(60, 72)}`,
+  banana: `<path class="f-sun" d="M20 40 C26 84 70 104 104 74 C108 70 104 64 98 66 C72 82 42 72 32 38 C30 30 20 32 20 40Z"/><path class="f-brown" d="M20 40 L16 30 L28 32Z"/>${eyes(52, 68, 82, 3.5)}${smile(60, 88, 4)}`,
+  chili: `<path class="f-red" d="M28 30 C24 66 46 100 96 106 C104 106 104 98 98 96 C64 88 50 64 48 32 C46 24 30 22 28 30Z"/><path class="f-leaf" d="M28 30 C28 18 46 16 48 30Z"/><path d="M38 20 Q40 10 48 8"/>
+    ${eyes(34, 46, 46, 3)}${smile(40, 54, 4)}<path class="ray" d="M90 70 Q96 62 92 54 M104 78 Q112 72 110 62"/>`,
+  carrot: `<path class="f-leaf" d="M60 34 C50 20 46 10 52 6 C58 12 60 22 60 34Z M60 34 C64 18 72 10 80 12 C76 22 70 30 60 34Z M60 34 C52 26 38 22 34 26 C40 32 50 36 60 34Z"/>
+    <path class="f-sun" d="M32 40 C40 30 80 30 88 40 L64 108 C62 114 58 114 56 108Z"/><path class="thin" d="M42 66 H50 M68 78 H76 M54 94 H60"/>${eyes(50, 70, 50)}${smile(60, 58)}`,
+  watermelon: `<path class="f-leaf" d="M8 44 H112 A52 52 0 0 1 8 44Z"/><path class="f-pink" d="M17 44 H103 A43 43 0 0 1 17 44Z"/>
+    <ellipse class="eye" cx="30" cy="54" rx="2" ry="3.5"/><ellipse class="eye" cx="90" cy="54" rx="2" ry="3.5"/><ellipse class="eye" cx="44" cy="76" rx="2" ry="3.5"/><ellipse class="eye" cx="76" cy="76" rx="2" ry="3.5"/><ellipse class="eye" cx="60" cy="80" rx="2" ry="3.5"/>${face(50, 70, 54, 4)}`,
+  // Lịch sử, văn hóa
+  crown: `${spark(60, 12, .8)}<path class="f-sun" d="M18 90 L14 42 L38 62 L60 30 L82 62 L106 42 L102 90Z"/><path class="f-sun" d="M18 90 H102 V104 H18Z"/><circle class="f-red" cx="14" cy="40" r="5"/><circle class="f-red" cx="106" cy="40" r="5"/><circle class="f-red" cx="60" cy="28" r="5"/>
+    <circle class="f-red" cx="60" cy="97" r="4"/><circle class="f-sky" cx="36" cy="97" r="4"/><circle class="f-sky" cx="84" cy="97" r="4"/>${face(50, 70, 70, 4)}`,
+  book: `${spark(60, 16, .9)}<path class="f-paper" d="M60 36 C46 28 26 28 12 34 V96 C26 90 46 90 60 98Z"/><path class="f-paper" d="M60 36 C74 28 94 28 108 34 V96 C94 90 74 90 60 98Z"/>
+    <path class="thin" d="M22 48 C32 44 42 44 50 48 M22 58 C32 54 42 54 50 58 M22 68 C32 64 42 64 50 68"/>${face(76, 92, 60, 4)}`,
+  scroll: `<rect class="f-sand" x="26" y="26" width="68" height="70"/><rect class="f-brown" x="18" y="18" width="84" height="12" rx="6"/><rect class="f-brown" x="18" y="92" width="84" height="12" rx="6"/>
+    <path class="thin" d="M38 42 H82 M38 52 H72"/>${face(50, 70, 66, 4)}`,
+  pyramid: `<circle class="f-sun" cx="94" cy="26" r="12"/><path class="f-sand" d="M12 100 L56 32 L100 100Z"/><path class="shade" d="M56 32 L100 100 L66 100Z"/><path d="M56 32 L66 100"/>
+    <path class="thin" d="M30 78 H82 M42 60 H70"/><path d="M4 100 H116"/>${eyes(44, 60, 80)}${smile(52, 88)}`,
+  tower: `${spark(96, 24, .8)}${spark(22, 40, .6)}<path class="f-sand" d="M60 6 L66 40 L74 70 L92 110 H74 C72 94 66 88 60 88 C54 88 48 94 46 110 H28 L46 70 L54 40Z"/><path d="M47 70 H73 M54 40 H66"/>
+    ${eyes(56, 64, 56, 2.6)}${smile(60, 62, 3)}`,
+  hat: `<path class="ribbon" d="M30 64 Q40 100 60 100 Q80 100 90 64"/><circle class="f-paper" cx="60" cy="76" r="20"/>
+    <path d="M48 79 Q52 75 56 79"/><path d="M64 79 Q68 75 72 79"/>${blush(47, 73, 86)}${smile(60, 87)}
+    <path class="f-sun" d="M12 64 L60 18 L108 64 Q60 76 12 64Z"/><path class="thin" d="M36 42 Q60 50 84 42 M24 54 Q60 64 96 54"/>`,
+  lantern: `<path d="M60 4 V16"/><path class="ray" d="M54 94 V112 M60 94 V116 M66 94 V112"/><rect class="f-sun" x="46" y="16" width="28" height="9" rx="2"/><rect class="f-sun" x="46" y="86" width="28" height="9" rx="2"/>
+    <ellipse class="f-red" cx="60" cy="56" rx="36" ry="32"/><path class="thin" d="M60 24 V88 M42 27 Q30 56 42 85 M78 27 Q90 56 78 85"/>${eyes(48, 72, 56)}${blush(42, 78, 66)}${smile(60, 66)}`,
+  drum: `<path d="M86 24 L106 4 M34 24 L14 4"/><circle class="f-red" cx="106" cy="4" r="4"/><circle class="f-red" cx="14" cy="4" r="4"/>
+    <path class="f-red" d="M22 40 V88 C22 100 98 100 98 88 V40Z"/><path class="thin" d="M22 54 C22 64 98 64 98 54"/><ellipse class="f-sand" cx="60" cy="40" rx="38" ry="12"/>
+    <path class="f-sun" d="M60 32 l2.5 5.5 5.5 2.5 -5.5 2.5 -2.5 5.5 -2.5 -5.5 -5.5 -2.5 5.5 -2.5z"/>${face(48, 72, 74, 4)}`,
+  mountain: `<circle class="f-sun" cx="96" cy="22" r="10"/><path class="f-leaf" d="M4 104 L44 38 L62 66 L78 46 L116 104Z"/><path class="f-paper" d="M44 38 L34 55 L42 52 L48 58 L54 50Z"/>
+    <path d="M78 46 L72 56 L78 54 L84 56Z" class="f-paper"/>${face(38, 54, 80, 4)}`,
+  boat: `<path class="steam" d="M6 102 Q18 96 30 102 T54 102 T78 102 T102 102 T114 102"/><path d="M62 10 V76"/><path class="f-red" d="M62 12 C82 24 92 48 88 70 H62Z"/>
+    <path class="thin" d="M62 28 H82 M62 44 H89 M62 58 H89"/><path class="f-brown" d="M12 74 H108 L94 94 H26Z"/>${eyes(40, 56, 82, 3.5)}${smile(48, 87, 4)}`,
+  // Ngôn ngữ
+  bubble: `<path class="f-sky" d="M18 24 H102 Q108 24 108 30 V76 Q108 82 102 82 H52 L32 102 L36 82 H18 Q12 82 12 76 V30 Q12 24 18 24Z"/><text class="txt" x="60" y="62" text-anchor="middle">à á ả</text>`,
+  letters: `<rect class="f-pink" x="12" y="60" width="40" height="40" rx="6"/><rect class="f-sky" x="66" y="60" width="40" height="40" rx="6"/><rect class="f-sun" x="38" y="14" width="40" height="40" rx="6"/>
+    <text class="txt big" x="58" y="45" text-anchor="middle">A</text><text class="txt big" x="32" y="91" text-anchor="middle">Ă</text><text class="txt big" x="86" y="91" text-anchor="middle">Â</text>`,
+};
+const DEFAULT_ART = { "Động vật": "octopus", "Vũ trụ": "planet", "Cơ thể": "heart", "Lịch sử": "scroll", "Việt Nam": "hat",
+  "Ngôn ngữ": "bubble", "Khoa học": "flask", "Thực vật": "sprout", "Thực phẩm": "bowl" };
+
+// ───────── Lời chúc ─────────
+const WISHES = [
+  "Chúc bạn một ngày thật nhiều niềm vui và nụ cười!",
+  "Mong hôm nay của bạn nhẹ nhàng như một tách trà ấm.",
+  "Chúc bạn học được thêm một điều mới và thật vui vì điều đó.",
+  "Hôm nay nhớ uống đủ nước và mỉm cười thật nhiều nhé!",
+  "Chúc mọi việc bạn làm hôm nay đều suôn sẻ.",
+  "Mong bạn gặp được một người làm bạn cười thật tươi.",
+  "Chúc bạn đủ năng lượng để làm điều mình thích.",
+  "Một ngày mới, một cơ hội mới. Cố lên nhé!",
+  "Chúc bạn ăn ngon, ngủ ngon và luôn khỏe mạnh.",
+  "Mong bạn tìm thấy niềm vui trong những điều nhỏ bé hôm nay.",
+  "Chúc bạn một ngày bình yên và thật nhiều may mắn.",
+  "Hãy tự thưởng cho mình một món ngon hôm nay nhé!",
+  "Chúc bạn luôn tò mò và yêu đời như một nhà thám hiểm.",
+  "Mong mọi lo lắng của bạn nhẹ đi một chút hôm nay.",
+  "Chúc bạn có một ngày làm việc thật hiệu quả.",
+  "Đừng quên nghỉ ngơi một chút, bạn đã cố gắng nhiều rồi.",
+  "Chúc bạn hôm nay được nghe một bài hát thật hay.",
+  "Mong nụ cười của bạn lan tỏa đến những người xung quanh.",
+  "Chúc bạn một ngày rực rỡ như ánh nắng sớm mai.",
+  "Hãy kể fact hôm nay cho một người bạn, biết đâu họ cũng thích!",
+  "Chúc bạn luôn giữ được trái tim ấm áp và tâm hồn trẻ trung.",
+  "Mong hôm nay bạn gặp được một điều bất ngờ dễ thương.",
+  "Chúc gia đình bạn luôn mạnh khỏe và hạnh phúc.",
+  "Mỗi ngày biết thêm một điều, mỗi ngày giỏi thêm một chút.",
+  "Chúc bạn có những phút giây thư giãn thật trọn vẹn.",
+  "Mong bạn luôn đủ dũng cảm để thử điều mới.",
+  "Chúc bạn một ngày không vội vã, chỉ có niềm vui.",
+  "Hôm nay hãy dành cho bản thân một lời khen nhé!",
+  "Chúc bạn luôn tìm được lý do để mỉm cười.",
+  "Mong mọi điều tốt đẹp nhất sẽ đến với bạn hôm nay.",
+  "Chúc bạn tối nay có một giấc ngủ thật ngon.",
+  "Hãy ngắm bầu trời một chút hôm nay, nó đẹp lắm đấy!",
+  "Chúc bạn hoàn thành điều mình dự định thật trọn vẹn.",
+  "Mong bạn luôn được bao quanh bởi những người yêu thương.",
+  "Chúc bạn một ngày tràn đầy cảm hứng.",
+  "Bạn tuyệt vời hơn bạn nghĩ đấy. Chúc một ngày thật vui!",
+  "Chúc bạn hôm nay vạn sự như ý.",
+  "Mong bạn luôn giữ được sự tò mò như một đứa trẻ.",
+  "Chúc bạn có một buổi tối thật ấm cúng bên người thân.",
+  "Hẹn gặp lại bạn ở tờ lịch ngày mai nhé!",
+  "Chúc bạn hôm nay gặp toàn chuyện vui, không gặp chuyện phiền.",
+  "Mong bạn có một ngày nhẹ tênh như mây trôi.",
+  "Chúc bạn luôn mạnh mẽ, dù hôm nay có thế nào đi nữa.",
+  "Hãy hít một hơi thật sâu và mỉm cười. Mọi chuyện sẽ ổn thôi!",
+  "Chúc bạn có một bữa trưa thật ngon miệng.",
+  "Mong bạn nhận được một tin nhắn làm bạn vui cả ngày.",
+  "Chúc bạn thêm một ngày được làm điều mình yêu thích.",
+  "Hôm nay hãy gọi điện hỏi thăm một người thân yêu nhé!",
+  "Chúc bạn luôn bình an trên mọi nẻo đường.",
+  "Mong những cố gắng của bạn sớm đơm hoa kết trái.",
+  "Chúc bạn một ngày học tập thật hăng say.",
+  "Một nụ cười hôm nay bằng mười thang thuốc bổ. Cười lên nào!",
+  "Chúc bạn có thật nhiều năng lượng tích cực.",
+  "Mong bạn biết rằng luôn có người quý mến bạn.",
+  "Chúc bạn hôm nay làm được một việc tốt nho nhỏ.",
+  "Hãy đi dạo một chút và tận hưởng không khí trong lành nhé!",
+  "Chúc bạn may mắn như tìm thấy cỏ bốn lá.",
+  "Mong ngày hôm nay của bạn ngọt ngào như mật ong.",
+  "Chúc bạn có một tâm trạng tuyệt vời từ sáng đến tối.",
+  "Mỗi bước nhỏ hôm nay đều đưa bạn đến gần ước mơ hơn.",
+  "Chúc bạn luôn giữ được ngọn lửa đam mê trong tim.",
+  "Mong bạn có thời gian cho những điều mình thật sự quý.",
+  "Chúc bạn hôm nay được ăn món mình thích nhất.",
+  "Hãy tin vào bản thân mình nhé, bạn làm được mà!",
+  "Chúc bạn một ngày ấm áp, dù trời nắng hay mưa.",
+  "Mong bạn gặp nhiều người tử tế trên đường hôm nay.",
+  "Chúc bạn có một ngày thật năng suất và thật vui.",
+  "Biết thêm một điều hay, hiểu thêm thế giới một chút. Chúc bạn vui!",
+  "Chúc bạn luôn khỏe mạnh để đi thật xa, ngắm thật nhiều.",
+  "Mong bạn tìm được sự bình yên trong những phút giây tĩnh lặng.",
+  "Chúc bạn và gia đình một ngày sum vầy, đầm ấm.",
+  "Hôm nay hãy làm điều gì đó khiến bạn tự hào nhé!",
+  "Chúc bạn luôn vui như ngày đầu được nghỉ hè.",
+  "Mong mọi dự định của bạn đều thuận buồm xuôi gió.",
+  "Chúc bạn hôm nay có thật nhiều tiếng cười giòn tan.",
+  "Đừng quên rằng bạn rất đặc biệt. Chúc một ngày tuyệt vời!",
+  "Chúc bạn một ngày an yên và đủ đầy.",
+  "Mong bạn luôn có bạn bè tốt ở bên.",
+  "Chúc bạn hôm nay học được điều gì đó thật bất ngờ.",
+  "Cảm ơn bạn đã ghé tờ lịch hôm nay. Chúc bạn thật vui!",
+];
+
+// ───────── Trang ─────────
+const WEEKDAYS = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+const $ = id => document.getElementById(id);
+const sheet = $("sheet");
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const stepFor = (n, s) => { while (gcd(s, n) !== 1) s++; return s; };
+let FACTS = [], ORDER = [];
+let offset = 0, randomIndex = null;
+const seen = new Set(); // fact đã hiện trong lần mở trang này
+
+// Xáo trộn cố định (cùng một thứ tự cho mọi người), rồi tách các fact cùng chủ đề hoặc cùng hình ra xa nhau.
+function buildOrder(facts, seed = 20261130) {
+  const rand = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const order = facts.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const clash = (x, y) => facts[x].c === facts[y].c || facts[x].a === facts[y].a;
+  for (let pass = 0; pass < 3; pass++) {
+    for (let i = 0; i < order.length; i++) {
+      const prev = order[(i - 1 + order.length) % order.length];
+      if (!clash(prev, order[i])) continue;
+      for (let j = 0; j < order.length; j++) {
+        const jp = order[(j - 1 + order.length) % order.length], jn = order[(j + 1) % order.length];
+        const next = order[(i + 1) % order.length];
+        if (j === i || Math.abs(j - i) <= 1) continue;
+        if (!clash(prev, order[j]) && !clash(order[j], next) && !clash(jp, order[i]) && !clash(order[i], jn)) { [order[i], order[j]] = [order[j], order[i]]; break; }
+      }
+    }
+  }
+  return order;
+}
+
+function dayNumber(d) { return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); }
+const mod = (a, n) => ((a % n) + n) % n;
+function todayIndex() { return ORDER[mod(dayNumber(new Date()), ORDER.length)]; }
+
+// Thứ tự các ngày khác hôm nay: xáo mới mỗi lần mở trang hoặc bấm "Hôm nay".
+let NAV = [];
+function reshuffle() {
+  const t = todayIndex();
+  const clash = (x, y) => FACTS[x].c === FACTS[y].c || FACTS[x].a === FACTS[y].a;
+  for (let tries = 0; tries < 30; tries++) {
+    const nav = buildOrder(FACTS, Math.floor(Math.random() * 2147483647)).filter(i => i !== t);
+    const m = nav.length;
+    for (let r = 0; r < m; r++) {
+      const rot = nav.slice(r).concat(nav.slice(0, r));
+      if (clash(t, rot[0]) || clash(t, rot[m - 1])) continue;
+      if (rot.every((x, k) => k === m - 1 || !clash(x, rot[k + 1]))) { NAV = rot; return; }
+    }
+  }
+  NAV = ORDER.filter(i => i !== t);
+}
+function factAt(k) {
+  if (k === 0) return todayIndex();
+  const m = NAV.length;
+  return k > 0 ? NAV[(k - 1) % m] : NAV[mod(k, m)];
+}
+function wishFor(d) { return WISHES[mod(dayNumber(d) * stepFor(WISHES.length, 13), WISHES.length)]; }
+function currentDate() { const d = new Date(); d.setDate(d.getDate() + offset); return d; }
+
+function render() {
+  const d = currentDate();
+  $("month").textContent = "Tháng " + (d.getMonth() + 1);
+  $("year").textContent = d.getFullYear();
+  $("day").textContent = d.getDate();
+  $("weekday").textContent = WEEKDAYS[d.getDay()];
+  sheet.classList.toggle("sunday", d.getDay() === 0);
+  $("wish").textContent = wishFor(d);
+  $("today").disabled = offset === 0 && randomIndex === null;
+  $("status").textContent = "";
+  if (!FACTS.length) return;
+  const i = randomIndex ?? factAt(offset);
+  seen.add(i);
+  const { c, f, d: detail, a } = FACTS[i];
+  $("eyebrow").textContent = randomIndex !== null ? "Fact bóc thêm"
+    : offset === 0 ? "Fun fact hôm nay" : offset < 0 ? "Fun fact ngày đã qua" : "Fun fact sắp tới";
+  $("cat").textContent = c;
+  $("fact").textContent = f;
+  $("detail").textContent = detail;
+  $("art").innerHTML = svg(ART[a] || ART[DEFAULT_ART[c]] || ART.star);
+  $("art").style.setProperty("--tilt", (mod(i, 5) - 2) * 3 + "deg");
+}
+function flip(change) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { change(); render(); return; }
+  sheet.classList.add("tear");
+  setTimeout(() => {
+    change(); render();
+    sheet.classList.remove("tear");
+    sheet.classList.add("drop");
+    setTimeout(() => sheet.classList.remove("drop"), 360);
+  }, 300);
+}
+$("prev").onclick = () => flip(() => { offset--; randomIndex = null; });
+$("next").onclick = () => flip(() => { offset++; randomIndex = null; });
+$("today").onclick = () => flip(() => { offset = 0; randomIndex = null; reshuffle(); });
+$("random").onclick = () => FACTS.length && flip(() => {
+  if (seen.size >= FACTS.length) seen.clear();
+  const pool = FACTS.map((_, i) => i).filter(i => !seen.has(i));
+  randomIndex = pool[Math.floor(Math.random() * pool.length)];
+});
+$("copy").onclick = () => {
+  const text = "Fun fact: " + $("fact").textContent + "\n" + $("detail").textContent + "\n\n" + $("wish").textContent;
+  const done = () => { $("status").textContent = "Đã sao chép fact."; };
+  try { navigator.clipboard.writeText(text).then(done, selectFact); } catch (e) { selectFact(); }
+};
+function selectFact() {
+  const r = document.createRange(); r.selectNodeContents(sheet);
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  $("status").textContent = "Đã chọn nội dung, bấm Ctrl+C (hoặc giữ để sao chép).";
+}
+
+render();
+fetch("facts.json").then(r => r.json()).then(data => {
+  FACTS = data;
+  ORDER = buildOrder(FACTS);
+  reshuffle();
+  render();
+}).catch(() => { $("fact").textContent = "Chưa tải được kho fact. Bạn thử tải lại trang nhé."; });
+</script>
+</body>
+</html>
