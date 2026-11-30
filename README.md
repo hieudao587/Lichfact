@@ -8,6 +8,8 @@ Trang web dạng tờ lịch bóc: mỗi ngày một fun fact tiếng Việt, k�
 |---|---|
 | `index.html` | Toàn bộ giao diện, hình vẽ và lời chúc |
 | `facts.json` | Kho fact, mỗi dòng một fact |
+| `og.png` | Ảnh xem trước khi gửi link qua Zalo, Facebook |
+| `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Biểu tượng trên tab trình duyệt và màn hình chính điện thoại |
 
 ## Thêm hoặc sửa fact
 
@@ -21,8 +23,13 @@ Mở `facts.json` và thêm một dòng theo mẫu (nhớ dấu phẩy giữa c�
 - `f`: câu fact
 - `d`: phần "Vì sao vậy?"
 - `a`: tên hình vẽ, ví dụ `cat`, `dog`, `moon`, `rocket`, `hat`, `lantern`… (xem danh sách trong `index.html`, mục `const ART`)
+- `q` (không bắt buộc): câu đố vui hiện trước fact, dạng `{"q":"Câu hỏi?","o":["Đáp án A","Đáp án B","Đáp án C"],"k":2}`, trong đó `k` là vị trí đáp án đúng (0, 1 hoặc 2)
 
 Sửa ngay trên GitHub (bấm biểu tượng bút chì) rồi bấm **Commit changes**. Trang web sẽ tự cập nhật sau khoảng 1 phút.
+
+## Ngày lễ
+
+Trong `index.html`, mục `SOLAR_HOL` (lễ theo dương lịch) và `LUNAR_HOL` (lễ theo âm lịch, ví dụ `"15-8"` là Rằm tháng Tám). Mỗi ngày lễ có tên `n` và lời chúc riêng `w`.
 
 ## Thêm lời chúc
 

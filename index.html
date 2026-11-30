@@ -3,6 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Mỗi ngày một fun fact tiếng Việt về động vật, vũ trụ, cơ thể, lịch sử, Việt Nam… kèm đố vui, hình vẽ dễ thương và lời chúc.">
+<meta name="theme-color" content="#2b3442">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lịch Bóc Fun Fact">
+<meta property="og:title" content="Lịch Bóc Fun Fact: mỗi ngày một điều thú vị">
+<meta property="og:description" content="Mỗi ngày một fun fact tiếng Việt về động vật, vũ trụ, cơ thể, lịch sử, Việt Nam… kèm đố vui, hình vẽ dễ thương và lời chúc.">
+<meta property="og:url" content="https://hieudao587.github.io/Lichfact/">
+<meta property="og:image" content="https://hieudao587.github.io/Lichfact/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tờ lịch bóc với câu đố vui và hình bạch tuộc dễ thương">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Lịch Bóc Fun Fact</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,6 +38,7 @@
   --binder: #2b3442;
   --sun: #f4b73e; --leaf: #5aae74; --pink: #f29ab2; --sky: #7db3e3; --sand: #e9c98a; --eye: #1d2a3a;
   --gray: #b9c2cc; --brown: #c58f5e;
+  --good: #2e8b57; --good-bg: #e6f4ec; --bad-bg: #fbe7e9;
   --display: "Anton", "Impact", "Arial Narrow", sans-serif;
   --body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --hand: "Dancing Script", "Segoe Script", cursive;
@@ -31,14 +48,14 @@
     --wall: #12161c; --paper: #1e242d; --ink: #e8ecf1; --muted: #9aa5b3;
     --red: #ff5a64; --blue: #7fb0ff; --line: #333c48; --tint: #262e39; --binder: #0a0d11;
     --sun: #e3a838; --leaf: #4f9e67; --pink: #e0849f; --sky: #6a9fd0; --sand: #cfae70; --eye: #10151b;
-    --gray: #7f8b99; --brown: #a87a4f; color-scheme: dark;
+    --gray: #7f8b99; --brown: #a87a4f; --good: #5cc98a; --good-bg: #1f3a2c; --bad-bg: #3d2226; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --wall: #12161c; --paper: #1e242d; --ink: #e8ecf1; --muted: #9aa5b3;
   --red: #ff5a64; --blue: #7fb0ff; --line: #333c48; --tint: #262e39; --binder: #0a0d11;
   --sun: #e3a838; --leaf: #4f9e67; --pink: #e0849f; --sky: #6a9fd0; --sand: #cfae70; --eye: #10151b;
-  --gray: #7f8b99; --brown: #a87a4f; color-scheme: dark;
+  --gray: #7f8b99; --brown: #a87a4f; --good: #5cc98a; --good-bg: #1f3a2c; --bad-bg: #3d2226; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 body {
@@ -96,6 +113,20 @@ button:disabled { opacity: .5; cursor: default; }
 button.primary { background: var(--red); color: #fff; border-color: var(--red); }
 .row2 { display: flex; gap: 8px; flex-wrap: wrap; }
 .row2 > * { flex: 1 1 140px; min-width: 0; }
+.holiday { margin: 10px auto 0; width: fit-content; max-width: 100%; padding: 3px 14px; border-radius: 999px; background: var(--red); color: #fff; font-weight: 700; font-size: 14px; text-align: center; text-wrap: balance; }
+.sheet.festive .day, .sheet.festive .weekday { color: var(--red); }
+.quiz { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+.quiz .q { margin: 0; font-size: 19px; font-weight: 500; line-height: 1.45; text-wrap: pretty; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opts button { text-align: left; padding: 11px 14px; font-size: 15.5px; line-height: 1.4; display: flex; gap: 10px; align-items: baseline; }
+.opts button b { color: var(--blue); flex: none; }
+.opts button.right { background: var(--good-bg); border-color: var(--good); }
+.opts button.right b { color: var(--good); }
+.opts button.wrong { background: var(--bad-bg); border-color: var(--red); }
+.opts button.wrong b { color: var(--red); }
+.opts button:disabled { opacity: 1; cursor: default; }
+.skip { align-self: center; background: none; border: none; color: var(--muted); text-decoration: underline; padding: 4px 8px; font-size: 13px; }
+.verdict { margin: 0; font-weight: 700; } .verdict.ok { color: var(--good); } .verdict.no { color: var(--red); }
 .status { min-height: 20px; text-align: center; font-size: 13px; color: var(--muted); }
 
 /* Hình vẽ */
@@ -120,7 +151,6 @@ button.primary { background: var(--red); color: #fff; border-color: var(--red); 
 <script data-goatcounter="https://hieudao587.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
-
 <div class="wrap">
   <div class="calendar">
     <div class="binder" aria-hidden="true"><span></span><span></span></div>
@@ -128,12 +158,21 @@ button.primary { background: var(--red); color: #fff; border-color: var(--red); 
       <div class="top"><span id="month">Tháng</span><span id="year">2026</span></div>
       <div class="day" id="day">30</div>
       <div class="weekday" id="weekday">Thứ Hai</div>
+      <div class="holiday" id="holiday" hidden></div>
       <hr class="rule">
       <div class="art" id="art" aria-hidden="true"></div>
       <div class="label"><span class="eyebrow" id="eyebrow">Fun fact hôm nay</span><span class="chip" id="cat">…</span></div>
-      <p class="fact" id="fact">Đang tải fact của hôm nay…</p>
-      <div class="why"><h2>Vì sao vậy?</h2><p id="detail">…</p></div>
-      <div class="wish"><span class="eyebrow">Lời chúc hôm nay</span><p id="wish">Chúc bạn một ngày thật nhiều niềm vui!</p></div>
+      <div class="quiz" id="quiz" hidden>
+        <p class="q" id="q"></p>
+        <div class="opts" id="opts"></div>
+        <p class="verdict" id="verdict" hidden></p>
+        <button class="skip" id="skip" type="button">Xem luôn đáp án</button>
+      </div>
+      <div id="answer">
+        <p class="fact" id="fact">Đang tải fact của hôm nay…</p>
+        <div class="why"><h2>Vì sao vậy?</h2><p id="detail">…</p></div>
+      </div>
+      <div class="wish"><span class="eyebrow" id="wishLabel">Lời chúc hôm nay</span><p id="wish">Chúc bạn một ngày thật nhiều niềm vui!</p></div>
     </article>
   </div>
 
@@ -144,6 +183,8 @@ button.primary { background: var(--red); color: #fff; border-color: var(--red); 
   </div>
   <div class="row2">
     <button id="random" class="primary" type="button">Bóc thêm một tờ</button>
+    <button id="share" type="button">Chia sẻ</button>
+    <button id="snap" type="button">Tải ảnh tờ lịch</button>
     <button id="copy" type="button">Sao chép</button>
   </div>
   <div class="status" id="status"></div>
@@ -422,6 +463,104 @@ const WISHES = [
   "Chúc bạn ngày mai còn vui hơn hôm nay. Hẹn gặp lại!",
 ];
 
+// ───────── Âm lịch (thuật toán của Hồ Ngọc Đức, múi giờ +7) ─────────
+function jdFromDate(dd, mm, yy) {
+  const a = Math.floor((14 - mm) / 12), y = yy + 4800 - a, m = mm + 12 * a - 3;
+  let jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+  if (jd < 2299161) jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - 32083;
+  return jd;
+}
+function newMoonDay(k, tz) {
+  const T = k / 1236.85, T2 = T * T, T3 = T2 * T, dr = Math.PI / 180;
+  let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+  Jd1 += 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+  const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+  const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+  const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+  let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+  C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr);
+  C1 = C1 - 0.0004 * Math.sin(dr * 3 * Mpr);
+  C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+  C1 = C1 - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+  C1 = C1 - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+  C1 = C1 + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+  const deltat = T < -11 ? 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3 : -0.000278 + 0.000265 * T + 0.000262 * T2;
+  return Math.floor(Jd1 + C1 - deltat + 0.5 + tz / 24);
+}
+function sunLongitude(jdn, tz) {
+  const T = (jdn - 2451545.5 - tz / 24) / 36525, T2 = T * T, dr = Math.PI / 180;
+  const M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+  const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+  let DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+  DL += (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+  let L = (L0 + DL) * dr; L -= Math.PI * 2 * Math.floor(L / (Math.PI * 2));
+  return Math.floor(L / Math.PI * 6);
+}
+function lunarMonth11(yy, tz) {
+  const k = Math.floor((jdFromDate(31, 12, yy) - 2415021) / 29.530588853);
+  let nm = newMoonDay(k, tz);
+  if (sunLongitude(nm, tz) >= 9) nm = newMoonDay(k - 1, tz);
+  return nm;
+}
+function leapMonthOffset(a11, tz) {
+  const k = Math.floor((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+  let last, i = 1, arc = sunLongitude(newMoonDay(k + i, tz), tz);
+  do { last = arc; i++; arc = sunLongitude(newMoonDay(k + i, tz), tz); } while (arc !== last && i < 14);
+  return i - 1;
+}
+function solar2lunar(dd, mm, yy, tz = 7) {
+  const dayNum = jdFromDate(dd, mm, yy);
+  const k = Math.floor((dayNum - 2415021.076998695) / 29.530588853);
+  let monthStart = newMoonDay(k + 1, tz);
+  if (monthStart > dayNum) monthStart = newMoonDay(k, tz);
+  let a11 = lunarMonth11(yy, tz), b11 = a11, ly;
+  if (a11 >= monthStart) { ly = yy; a11 = lunarMonth11(yy - 1, tz); } else { ly = yy + 1; b11 = lunarMonth11(yy + 1, tz); }
+  const ld = dayNum - monthStart + 1, diff = Math.floor((monthStart - a11) / 29);
+  let leap = 0, lm = diff + 11;
+  if (b11 - a11 > 365) { const lo = leapMonthOffset(a11, tz); if (diff >= lo) { lm = diff + 10; if (diff === lo) leap = 1; } }
+  if (lm > 12) lm -= 12;
+  if (lm >= 11 && diff < 4) ly -= 1;
+  return { d: ld, m: lm, y: ly, leap };
+}
+
+// ───────── Ngày lễ ─────────
+const SOLAR_HOL = {
+  "1-1": { n: "Tết Dương lịch", w: "Chúc mừng năm mới! Chúc bạn một năm thật nhiều niềm vui, sức khỏe và thành công." },
+  "14-2": { n: "Lễ Tình nhân", w: "Chúc bạn một ngày Valentine thật ngọt ngào bên người thương yêu." },
+  "8-3": { n: "Quốc tế Phụ nữ", w: "Chúc những người phụ nữ tuyệt vời luôn xinh đẹp, hạnh phúc và được yêu thương." },
+  "30-4": { n: "Giải phóng miền Nam, thống nhất đất nước", w: "Chúc bạn một kỳ nghỉ lễ thật vui và nhiều ý nghĩa." },
+  "1-5": { n: "Quốc tế Lao động", w: "Chúc bạn nghỉ lễ thật trọn vẹn sau những ngày làm việc chăm chỉ." },
+  "1-6": { n: "Quốc tế Thiếu nhi", w: "Chúc các bạn nhỏ luôn vui tươi, chăm ngoan và lớn thật nhanh!" },
+  "2-9": { n: "Quốc khánh", w: "Chúc bạn một ngày Quốc khánh vui tươi và tự hào là người Việt Nam." },
+  "20-10": { n: "Ngày Phụ nữ Việt Nam", w: "Chúc mẹ, chị, em và các bạn gái luôn rạng rỡ, hạnh phúc và được yêu thương." },
+  "20-11": { n: "Ngày Nhà giáo Việt Nam", w: "Tri ân thầy cô đã dìu dắt bao thế hệ. Chúc thầy cô luôn mạnh khỏe và hạnh phúc!" },
+  "24-12": { n: "Đêm Giáng sinh", w: "Chúc bạn một đêm Giáng sinh an lành và ấm áp." },
+  "25-12": { n: "Lễ Giáng sinh", w: "Giáng sinh vui vẻ! Chúc bạn một mùa lễ an lành, ấm áp bên người thân." },
+};
+const LUNAR_HOL = {
+  "1-1": { n: "Mùng 1 Tết Nguyên Đán", w: "Chúc mừng năm mới! An khang thịnh vượng, vạn sự như ý." },
+  "2-1": { n: "Mùng 2 Tết", w: "Chúc bạn năm mới sức khỏe dồi dào, gia đình hạnh phúc." },
+  "3-1": { n: "Mùng 3 Tết", w: "Chúc bạn năm mới học hành tấn tới, công việc hanh thông." },
+  "15-1": { n: "Rằm tháng Giêng", w: "Chúc bạn một năm mới tròn đầy như trăng rằm tháng Giêng." },
+  "10-3": { n: "Giỗ Tổ Hùng Vương", w: "Uống nước nhớ nguồn. Chúc bạn một ngày Giỗ Tổ ý nghĩa." },
+  "15-4": { n: "Lễ Phật Đản", w: "Chúc bạn một ngày an lạc, tâm hồn thật bình yên." },
+  "5-5": { n: "Tết Đoan Ngọ", w: "Chúc bạn một Tết Đoan Ngọ khỏe mạnh, ăn thật nhiều trái cây ngon." },
+  "15-7": { n: "Lễ Vu Lan", w: "Chúc bạn một mùa Vu Lan ấm áp, luôn có cha mẹ ở bên." },
+  "15-8": { n: "Tết Trung thu", w: "Chúc bạn một đêm Trung thu trăng tròn, bánh ngon và rộn rã tiếng cười." },
+  "23-12": { n: "Ông Công Ông Táo", w: "Chúc nhà bạn một năm mới đầm ấm, bếp lửa luôn đỏ." },
+};
+const GIAO_THUA = { n: "Đêm Giao thừa", w: "Chúc bạn đón năm mới thật đầm ấm bên gia đình. Năm mới bình an!" };
+function holidaysFor(d) {
+  const out = [], s = SOLAR_HOL[d.getDate() + "-" + (d.getMonth() + 1)];
+  if (s) out.push(s);
+  const l = solar2lunar(d.getDate(), d.getMonth() + 1, d.getFullYear());
+  if (!l.leap && LUNAR_HOL[l.d + "-" + l.m]) out.push(LUNAR_HOL[l.d + "-" + l.m]);
+  const t = new Date(d); t.setDate(t.getDate() + 1);
+  const lt = solar2lunar(t.getDate(), t.getMonth() + 1, t.getFullYear());
+  if (lt.d === 1 && lt.m === 1 && !lt.leap) out.push(GIAO_THUA);
+  return out;
+}
+
 // ───────── Trang ─────────
 const WEEKDAYS = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
 const $ = id => document.getElementById(id);
@@ -430,6 +569,8 @@ const gcd = (a, b) => b ? gcd(b, a % b) : a;
 const stepFor = (n, s) => { while (gcd(s, n) !== 1) s++; return s; };
 let FACTS = [], ORDER = [];
 let offset = 0, randomIndex = null;
+let curIndex = -1;
+const answered = new Map(); // fact đã trả lời đố vui: chỉ số -> lựa chọn (-1 là bỏ qua)
 const seen = new Set(); // fact đã hiện trong lần mở trang này
 
 // Xáo trộn cố định (cùng một thứ tự cho mọi người), rồi tách các fact cùng chủ đề hoặc cùng hình ra xa nhau.
@@ -488,18 +629,25 @@ function render() {
   $("day").textContent = d.getDate();
   $("weekday").textContent = WEEKDAYS[d.getDay()];
   sheet.classList.toggle("sunday", d.getDay() === 0);
-  $("wish").textContent = wishFor(d);
+  const hol = holidaysFor(d);
+  $("holiday").hidden = !hol.length;
+  $("holiday").textContent = hol.map(h => h.n).join(" · ");
+  sheet.classList.toggle("festive", hol.length > 0);
+  $("wish").textContent = hol.length ? hol[0].w : wishFor(d);
+  $("wishLabel").textContent = hol.length ? "Lời chúc ngày lễ" : "Lời chúc hôm nay";
   $("today").disabled = offset === 0 && randomIndex === null;
   $("status").textContent = "";
   if (!FACTS.length) return;
   const i = randomIndex ?? factAt(offset);
   seen.add(i);
   const { c, f, d: detail, a } = FACTS[i];
-  $("eyebrow").textContent = randomIndex !== null ? "Fact bóc thêm"
+  $("eyebrow").dataset.base = randomIndex !== null ? "Fact bóc thêm"
     : offset === 0 ? "Fun fact hôm nay" : offset < 0 ? "Fun fact ngày đã qua" : "Fun fact sắp tới";
   $("cat").textContent = c;
   $("fact").textContent = f;
   $("detail").textContent = detail;
+  curIndex = i;
+  renderQuiz();
   $("art").innerHTML = svg(ART[a] || ART[DEFAULT_ART[c]] || ART.star);
   $("art").style.setProperty("--tilt", (mod(i, 5) - 2) * 3 + "deg");
 }
@@ -521,16 +669,176 @@ $("random").onclick = () => FACTS.length && flip(() => {
   const pool = FACTS.map((_, i) => i).filter(i => !seen.has(i));
   randomIndex = pool[Math.floor(Math.random() * pool.length)];
 });
-$("copy").onclick = () => {
-  const text = "Fun fact: " + $("fact").textContent + "\n" + $("detail").textContent + "\n\n" + $("wish").textContent;
-  const done = () => { $("status").textContent = "Đã sao chép fact."; };
-  try { navigator.clipboard.writeText(text).then(done, selectFact); } catch (e) { selectFact(); }
-};
+// ───────── Đố vui ─────────
+function renderQuiz() {
+  const fct = FACTS[curIndex], qz = fct && fct.q;
+  const done = !qz || answered.has(curIndex);
+  $("quiz").hidden = !qz;
+  $("answer").hidden = !done;
+  if (!qz) { $("eyebrow").textContent = $("eyebrow").dataset.base || ""; return; }
+  const pick = answered.get(curIndex);
+  const base = $("eyebrow").dataset.base || "";
+  $("eyebrow").textContent = done ? base : base.replace("Fun fact", "Đố vui").replace("Fact bóc thêm", "Đố vui bóc thêm");
+  $("q").textContent = qz.q;
+  $("opts").innerHTML = "";
+  qz.o.forEach((txt, k) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = `<b>${"ABC"[k]}.</b><span></span>`;
+    b.lastChild.textContent = txt;
+    if (done) {
+      b.disabled = true;
+      if (k === qz.k) b.classList.add("right"); else if (k === pick) b.classList.add("wrong");
+    } else b.onclick = () => { answered.set(curIndex, k); renderQuiz(); };
+    $("opts").appendChild(b);
+  });
+  $("skip").hidden = done;
+  $("verdict").hidden = !done || pick === -1;
+  if (done && pick !== -1) {
+    const ok = pick === qz.k;
+    $("verdict").className = "verdict " + (ok ? "ok" : "no");
+    $("verdict").textContent = ok ? "Chính xác! Bạn giỏi quá." : "Chưa đúng rồi! Đáp án là " + "ABC"[qz.k] + ".";
+  }
+}
+$("skip").onclick = () => { answered.set(curIndex, -1); renderQuiz(); };
+
+// ───────── Sao chép, chia sẻ, tải ảnh ─────────
+const SITE = "https://hieudao587.github.io/Lichfact/";
+const EMBED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+if (EMBED) { $("share").hidden = true; $("snap").hidden = true; }
+const say = msg => { $("status").textContent = msg; };
 function selectFact() {
   const r = document.createRange(); r.selectNodeContents(sheet);
   const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-  $("status").textContent = "Đã chọn nội dung, bấm Ctrl+C (hoặc giữ để sao chép).";
+  say("Đã chọn nội dung, bấm Ctrl+C (hoặc giữ để sao chép).");
 }
+function copyText(text, msg) {
+  try { navigator.clipboard.writeText(text).then(() => say(msg), selectFact); } catch (e) { selectFact(); }
+}
+$("copy").onclick = () => {
+  const fct = FACTS[curIndex]; if (!fct) return;
+  copyText("Fun fact: " + fct.f + "\n" + fct.d + "\n\n" + $("wish").textContent + (EMBED ? "" : "\n" + SITE), "Đã sao chép fact.");
+};
+function shareText() {
+  const fct = FACTS[curIndex]; if (!fct) return "";
+  if (fct.q && !answered.has(curIndex))
+    return "Đố bạn: " + fct.q.q + "\n" + fct.q.o.map((o, k) => "ABC"[k] + ". " + o).join("\n") + "\n\nXem đáp án tại Lịch Bóc Fun Fact:";
+  return "Fun fact hôm nay: " + fct.f + "\n\nMỗi ngày một điều thú vị tại Lịch Bóc Fun Fact:";
+}
+$("share").onclick = async () => {
+  const text = shareText(); if (!text) return;
+  if (navigator.share) {
+    try { await navigator.share({ title: "Lịch Bóc Fun Fact", text, url: SITE }); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  copyText(text + "\n" + SITE, "Đã sao chép lời mời và link. Dán vào Zalo hoặc Messenger để gửi nhé.");
+};
+
+function wrapLines(x, text, maxW) {
+  const words = text.split(" "), lines = []; let line = "";
+  for (const w of words) {
+    const t = line ? line + " " + w : w;
+    if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+function artImage() {
+  const root = document.documentElement, prev = root.getAttribute("data-theme");
+  root.setAttribute("data-theme", "light");
+  const src = $("art").querySelector("svg"), cl = src.cloneNode(true);
+  const A = [src, ...src.querySelectorAll("*")], B = [cl, ...cl.querySelectorAll("*")];
+  const P = ["fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "opacity", "font-family", "font-size", "font-weight"];
+  A.forEach((el, k) => { const cs = getComputedStyle(el); B[k].setAttribute("style", P.map(p => p + ":" + cs.getPropertyValue(p)).join(";")); });
+  if (prev === null) root.removeAttribute("data-theme"); else root.setAttribute("data-theme", prev);
+  cl.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  cl.setAttribute("width", "240"); cl.setAttribute("height", "240");
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => res(img); img.onerror = rej;
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(cl));
+  });
+}
+async function makeImage() {
+  const fct = FACTS[curIndex];
+  await Promise.all(['260px Anton', '500 44px "Be Vietnam Pro"', '700 44px "Be Vietnam Pro"', '600 50px "Dancing Script"']
+    .map(f => document.fonts.load(f).catch(() => null)));
+  // Ảnh luôn dùng bảng màu sáng của tờ lịch giấy
+  const C = { wall: "#e7ebef", paper: "#fdfdfb", ink: "#1d2a3a", muted: "#5c6878", red: "#c8202f", blue: "#1f4f8f", line: "#d5dbe2", binder: "#2b3442" };
+  const W = 1080, H = 1350, cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const x = cv.getContext("2d");
+  const L = 70, R = W - 70, T = 60, Bt = H - 60, cx = W / 2;
+  x.fillStyle = C.wall; x.fillRect(0, 0, W, H);
+  x.fillStyle = "rgba(0,0,0,.08)"; x.fillRect(L + 8, T + 14, R - L, Bt - T);
+  x.fillStyle = C.paper; x.fillRect(L, T, R - L, Bt - T);
+  x.fillStyle = C.binder; x.fillRect(L, T, R - L, 70);
+  x.fillStyle = C.wall; [cx - 90, cx + 90].forEach(px => { x.beginPath(); x.arc(px, T + 35, 13, 0, Math.PI * 2); x.fill(); });
+  const d = currentDate(), hol = holidaysFor(d), redDay = d.getDay() === 0 || hol.length > 0;
+  x.fillStyle = C.muted; x.font = '500 30px "Be Vietnam Pro", sans-serif';
+  x.textAlign = "left"; x.fillText("THÁNG " + (d.getMonth() + 1), L + 50, T + 125);
+  x.textAlign = "right"; x.fillText(String(d.getFullYear()), R - 50, T + 125);
+  x.textAlign = "center"; x.fillStyle = redDay ? C.red : C.blue;
+  x.font = '220px Anton, Impact, sans-serif'; x.fillText(String(d.getDate()), cx, T + 340);
+  x.font = '700 44px "Be Vietnam Pro", sans-serif'; x.fillText(WEEKDAYS[d.getDay()], cx, T + 400);
+  let y = T + 400;
+  if (hol.length) {
+    x.font = '700 30px "Be Vietnam Pro", sans-serif';
+    const label = hol.map(h => h.n).join(" · "), w = Math.min(x.measureText(label).width + 48, R - L - 80);
+    x.fillStyle = C.red; x.beginPath(); x.roundRect(cx - w / 2, y + 22, w, 50, 25); x.fill();
+    x.fillStyle = "#fff"; x.fillText(label, cx, y + 58, R - L - 120); y += 70;
+  }
+  y += 34;
+  x.strokeStyle = C.line; x.lineWidth = 2; x.setLineDash([10, 8]);
+  x.beginPath(); x.moveTo(L + 50, y); x.lineTo(R - 50, y); x.stroke();
+  const img = await artImage().catch(() => null);
+  if (img) x.drawImage(img, cx - 100, y + 18, 200, 200);
+  y += 240;
+  x.font = '600 48px "Dancing Script", cursive';
+  const wl = wrapLines(x, $("wish").textContent, R - L - 140).slice(0, 2);
+  const wy = Bt - 105 - (wl.length - 1) * 58, wishTop = wy - 70;
+  let size = 42, lines;
+  do { x.font = `500 ${size}px "Be Vietnam Pro", sans-serif`; lines = wrapLines(x, fct.f, R - L - 120); size -= 2; } while (lines.length > 5 && size > 30);
+  const lh = (size + 2) * 1.42;
+  x.fillStyle = C.ink;
+  lines.forEach((ln, k) => x.fillText(ln, cx, y + 40 + k * lh));
+  y += 40 + (lines.length - 1) * lh + 62;
+  // Phần "Vì sao vậy?" lấp khoảng trống phía trên lời chúc
+  x.font = '400 29px "Be Vietnam Pro", sans-serif';
+  const room = Math.floor((wishTop - 50 - y) / 42) + 1;
+  if (room >= 2) {
+    let dl = wrapLines(x, fct.d, R - L - 160);
+    if (dl.length > room) { dl = dl.slice(0, room); dl[room - 1] = dl[room - 1].replace(/\s*\S*$/, "") + "…"; }
+    x.fillStyle = C.muted;
+    dl.forEach((ln, k) => x.fillText(ln, cx, y + k * 42));
+  }
+  x.beginPath(); x.moveTo(L + 50, wishTop); x.lineTo(R - 50, wishTop); x.stroke(); x.setLineDash([]);
+  x.font = '600 48px "Dancing Script", cursive';
+  x.fillStyle = C.red; wl.forEach((ln, k) => x.fillText(ln, cx, wy + k * 58));
+  x.fillStyle = C.muted; x.font = '500 24px "Be Vietnam Pro", sans-serif';
+  x.fillText("Lịch Bóc Fun Fact · hieudao587.github.io/Lichfact", cx, Bt - 30);
+  return cv;
+}
+$("snap").onclick = async () => {
+  if (curIndex < 0) return;
+  say("Đang tạo ảnh…");
+  try {
+    const cv = await makeImage();
+    const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+    const d = currentDate(), p2 = n => String(n).padStart(2, "0");
+    const name = `lich-boc-${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}.png`;
+    const file = new File([blob], name, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: "Lịch Bóc Fun Fact" }); say(""); return; }
+      catch (e) { if (e.name === "AbortError") { say(""); return; } }
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    say("Đã tải ảnh tờ lịch về máy.");
+  } catch (e) { say("Chưa tạo được ảnh, bạn thử lại nhé."); }
+};
 
 render();
 fetch("facts.json").then(r => r.json()).then(data => {
