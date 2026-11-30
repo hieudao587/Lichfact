@@ -183,8 +183,6 @@ button.primary { background: var(--red); color: #fff; border-color: var(--red); 
   </div>
   <div class="row2">
     <button id="random" class="primary" type="button">Bóc thêm một tờ</button>
-    <button id="share" type="button">Chia sẻ</button>
-    <button id="snap" type="button">Tải ảnh tờ lịch</button>
     <button id="copy" type="button">Sao chép</button>
   </div>
   <div class="status" id="status"></div>
@@ -702,10 +700,9 @@ function renderQuiz() {
 }
 $("skip").onclick = () => { answered.set(curIndex, -1); renderQuiz(); };
 
-// ───────── Sao chép, chia sẻ, tải ảnh ─────────
+// ───────── Sao chép ─────────
 const SITE = "https://hieudao587.github.io/Lichfact/";
 const EMBED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
-if (EMBED) { $("share").hidden = true; $("snap").hidden = true; }
 const say = msg => { $("status").textContent = msg; };
 function selectFact() {
   const r = document.createRange(); r.selectNodeContents(sheet);
@@ -718,126 +715,6 @@ function copyText(text, msg) {
 $("copy").onclick = () => {
   const fct = FACTS[curIndex]; if (!fct) return;
   copyText("Fun fact: " + fct.f + "\n" + fct.d + "\n\n" + $("wish").textContent + (EMBED ? "" : "\n" + SITE), "Đã sao chép fact.");
-};
-function shareText() {
-  const fct = FACTS[curIndex]; if (!fct) return "";
-  if (fct.q && !answered.has(curIndex))
-    return "Đố bạn: " + fct.q.q + "\n" + fct.q.o.map((o, k) => "ABC"[k] + ". " + o).join("\n") + "\n\nXem đáp án tại Lịch Bóc Fun Fact:";
-  return "Fun fact hôm nay: " + fct.f + "\n\nMỗi ngày một điều thú vị tại Lịch Bóc Fun Fact:";
-}
-$("share").onclick = async () => {
-  const text = shareText(); if (!text) return;
-  if (navigator.share) {
-    try { await navigator.share({ title: "Lịch Bóc Fun Fact", text, url: SITE }); return; }
-    catch (e) { if (e.name === "AbortError") return; }
-  }
-  copyText(text + "\n" + SITE, "Đã sao chép lời mời và link. Dán vào Zalo hoặc Messenger để gửi nhé.");
-};
-
-function wrapLines(x, text, maxW) {
-  const words = text.split(" "), lines = []; let line = "";
-  for (const w of words) {
-    const t = line ? line + " " + w : w;
-    if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
-  }
-  if (line) lines.push(line);
-  return lines;
-}
-function artImage() {
-  const root = document.documentElement, prev = root.getAttribute("data-theme");
-  root.setAttribute("data-theme", "light");
-  const src = $("art").querySelector("svg"), cl = src.cloneNode(true);
-  const A = [src, ...src.querySelectorAll("*")], B = [cl, ...cl.querySelectorAll("*")];
-  const P = ["fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "opacity", "font-family", "font-size", "font-weight"];
-  A.forEach((el, k) => { const cs = getComputedStyle(el); B[k].setAttribute("style", P.map(p => p + ":" + cs.getPropertyValue(p)).join(";")); });
-  if (prev === null) root.removeAttribute("data-theme"); else root.setAttribute("data-theme", prev);
-  cl.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-  cl.setAttribute("width", "240"); cl.setAttribute("height", "240");
-  return new Promise((res, rej) => {
-    const img = new Image();
-    img.onload = () => res(img); img.onerror = rej;
-    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(cl));
-  });
-}
-async function makeImage() {
-  const fct = FACTS[curIndex];
-  await Promise.all(['260px Anton', '500 44px "Be Vietnam Pro"', '700 44px "Be Vietnam Pro"', '600 50px "Dancing Script"']
-    .map(f => document.fonts.load(f).catch(() => null)));
-  // Ảnh luôn dùng bảng màu sáng của tờ lịch giấy
-  const C = { wall: "#e7ebef", paper: "#fdfdfb", ink: "#1d2a3a", muted: "#5c6878", red: "#c8202f", blue: "#1f4f8f", line: "#d5dbe2", binder: "#2b3442" };
-  const W = 1080, H = 1350, cv = document.createElement("canvas");
-  cv.width = W; cv.height = H;
-  const x = cv.getContext("2d");
-  const L = 70, R = W - 70, T = 60, Bt = H - 60, cx = W / 2;
-  x.fillStyle = C.wall; x.fillRect(0, 0, W, H);
-  x.fillStyle = "rgba(0,0,0,.08)"; x.fillRect(L + 8, T + 14, R - L, Bt - T);
-  x.fillStyle = C.paper; x.fillRect(L, T, R - L, Bt - T);
-  x.fillStyle = C.binder; x.fillRect(L, T, R - L, 70);
-  x.fillStyle = C.wall; [cx - 90, cx + 90].forEach(px => { x.beginPath(); x.arc(px, T + 35, 13, 0, Math.PI * 2); x.fill(); });
-  const d = currentDate(), hol = holidaysFor(d), redDay = d.getDay() === 0 || hol.length > 0;
-  x.fillStyle = C.muted; x.font = '500 30px "Be Vietnam Pro", sans-serif';
-  x.textAlign = "left"; x.fillText("THÁNG " + (d.getMonth() + 1), L + 50, T + 125);
-  x.textAlign = "right"; x.fillText(String(d.getFullYear()), R - 50, T + 125);
-  x.textAlign = "center"; x.fillStyle = redDay ? C.red : C.blue;
-  x.font = '220px Anton, Impact, sans-serif'; x.fillText(String(d.getDate()), cx, T + 340);
-  x.font = '700 44px "Be Vietnam Pro", sans-serif'; x.fillText(WEEKDAYS[d.getDay()], cx, T + 400);
-  let y = T + 400;
-  if (hol.length) {
-    x.font = '700 30px "Be Vietnam Pro", sans-serif';
-    const label = hol.map(h => h.n).join(" · "), w = Math.min(x.measureText(label).width + 48, R - L - 80);
-    x.fillStyle = C.red; x.beginPath(); x.roundRect(cx - w / 2, y + 22, w, 50, 25); x.fill();
-    x.fillStyle = "#fff"; x.fillText(label, cx, y + 58, R - L - 120); y += 70;
-  }
-  y += 34;
-  x.strokeStyle = C.line; x.lineWidth = 2; x.setLineDash([10, 8]);
-  x.beginPath(); x.moveTo(L + 50, y); x.lineTo(R - 50, y); x.stroke();
-  const img = await artImage().catch(() => null);
-  if (img) x.drawImage(img, cx - 100, y + 18, 200, 200);
-  y += 240;
-  x.font = '600 48px "Dancing Script", cursive';
-  const wl = wrapLines(x, $("wish").textContent, R - L - 140).slice(0, 2);
-  const wy = Bt - 105 - (wl.length - 1) * 58, wishTop = wy - 70;
-  let size = 42, lines;
-  do { x.font = `500 ${size}px "Be Vietnam Pro", sans-serif`; lines = wrapLines(x, fct.f, R - L - 120); size -= 2; } while (lines.length > 5 && size > 30);
-  const lh = (size + 2) * 1.42;
-  x.fillStyle = C.ink;
-  lines.forEach((ln, k) => x.fillText(ln, cx, y + 40 + k * lh));
-  y += 40 + (lines.length - 1) * lh + 62;
-  // Phần "Vì sao vậy?" lấp khoảng trống phía trên lời chúc
-  x.font = '400 29px "Be Vietnam Pro", sans-serif';
-  const room = Math.floor((wishTop - 50 - y) / 42) + 1;
-  if (room >= 2) {
-    let dl = wrapLines(x, fct.d, R - L - 160);
-    if (dl.length > room) { dl = dl.slice(0, room); dl[room - 1] = dl[room - 1].replace(/\s*\S*$/, "") + "…"; }
-    x.fillStyle = C.muted;
-    dl.forEach((ln, k) => x.fillText(ln, cx, y + k * 42));
-  }
-  x.beginPath(); x.moveTo(L + 50, wishTop); x.lineTo(R - 50, wishTop); x.stroke(); x.setLineDash([]);
-  x.font = '600 48px "Dancing Script", cursive';
-  x.fillStyle = C.red; wl.forEach((ln, k) => x.fillText(ln, cx, wy + k * 58));
-  x.fillStyle = C.muted; x.font = '500 24px "Be Vietnam Pro", sans-serif';
-  x.fillText("Lịch Bóc Fun Fact · hieudao587.github.io/Lichfact", cx, Bt - 30);
-  return cv;
-}
-$("snap").onclick = async () => {
-  if (curIndex < 0) return;
-  say("Đang tạo ảnh…");
-  try {
-    const cv = await makeImage();
-    const blob = await new Promise(r => cv.toBlob(r, "image/png"));
-    const d = currentDate(), p2 = n => String(n).padStart(2, "0");
-    const name = `lich-boc-${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}.png`;
-    const file = new File([blob], name, { type: "image/png" });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: "Lịch Bóc Fun Fact" }); say(""); return; }
-      catch (e) { if (e.name === "AbortError") { say(""); return; } }
-    }
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = name;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-    say("Đã tải ảnh tờ lịch về máy.");
-  } catch (e) { say("Chưa tạo được ảnh, bạn thử lại nhé."); }
 };
 
 render();
