@@ -668,6 +668,42 @@ $("random").onclick = () => FACTS.length && flip(() => {
   randomIndex = pool[Math.floor(Math.random() * pool.length)];
 });
 // ───────── Đố vui ─────────
+const PRAISE = [
+  "Chính xác! Bạn giỏi quá.",
+  "Đúng rồi! Bạn thông minh ghê.",
+  "Tuyệt vời, trả lời chuẩn luôn!",
+  "Quá đỉnh! Bạn đoán trúng phóc.",
+  "Đúng rồi đó! Một điểm cho bạn.",
+  "Xuất sắc! Bạn đúng là nhà thông thái.",
+  "Chuẩn không cần chỉnh!",
+  "Hay quá, bạn đã biết điều này rồi à?",
+  "Đúng luôn! Hôm nay bạn đang rất phong độ.",
+  "Bingo! Câu trả lời hoàn hảo.",
+  "Giỏi lắm! Đầu óc nhạy bén thật.",
+  "Chính xác tuyệt đối. Vỗ tay nào!",
+  "Đúng rồi! Bạn xứng đáng được khen một câu.",
+  "Trúng ngay từ lần đầu, nể bạn thật!",
+  "Quá chuẩn! Kiến thức của bạn rộng ghê.",
+];
+// Chọn ngẫu nhiên một câu, không lặp lại câu vừa dùng
+const verdictMsg = new Map(), lastMsg = {};
+function pickMsg(ok) {
+  const pool = ok ? PRAISE : OOPS, key = ok ? "ok" : "no";
+  let m; do { m = pool[Math.floor(Math.random() * pool.length)]; } while (m === lastMsg[key] && pool.length > 1);
+  lastMsg[key] = m; return m;
+}
+const OOPS = [
+  "Chưa đúng rồi! Đáp án là {X}.",
+  "Tiếc quá, đáp án đúng là {X}.",
+  "Suýt nữa thì trúng! Đáp án là {X}.",
+  "Không sao, giờ bạn đã biết rồi. Đáp án là {X}.",
+  "Hơi lệch một chút! Đáp án đúng là {X}.",
+  "Câu này khó thật! Đáp án là {X}.",
+  "Chưa trúng lần này. Đáp án là {X} nhé.",
+  "Sai một chút thôi, đáp án là {X}. Đọc fact bên dưới nhé!",
+  "Bất ngờ chưa? Đáp án là {X}.",
+  "Lần sau chắc chắn trúng! Đáp án là {X}.",
+];
 function renderQuiz() {
   const fct = FACTS[curIndex], qz = fct && fct.q;
   const done = !qz || answered.has(curIndex);
@@ -687,7 +723,7 @@ function renderQuiz() {
     if (done) {
       b.disabled = true;
       if (k === qz.k) b.classList.add("right"); else if (k === pick) b.classList.add("wrong");
-    } else b.onclick = () => { answered.set(curIndex, k); renderQuiz(); };
+    } else b.onclick = () => { answered.set(curIndex, k); verdictMsg.set(curIndex, pickMsg(k === qz.k)); renderQuiz(); };
     $("opts").appendChild(b);
   });
   $("skip").hidden = done;
@@ -695,7 +731,7 @@ function renderQuiz() {
   if (done && pick !== -1) {
     const ok = pick === qz.k;
     $("verdict").className = "verdict " + (ok ? "ok" : "no");
-    $("verdict").textContent = ok ? "Chính xác! Bạn giỏi quá." : "Chưa đúng rồi! Đáp án là " + "ABC"[qz.k] + ".";
+    $("verdict").textContent = verdictMsg.get(curIndex).replace("{X}", "ABC"[qz.k]);
   }
 }
 $("skip").onclick = () => { answered.set(curIndex, -1); renderQuiz(); };
