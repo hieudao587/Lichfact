@@ -23,6 +23,7 @@ Mở `facts.json` và thêm một dòng theo mẫu (nhớ dấu phẩy giữa c�
 - `f`: câu fact
 - `d`: phần "Vì sao vậy?"
 - `a`: tên hình vẽ, ví dụ `cat`, `dog`, `moon`, `rocket`, `hat`, `lantern`… (xem danh sách trong `index.html`, mục `const ART`)
+- `h` (không bắt buộc): đánh dấu fact nổi bật, số càng nhỏ càng ưu tiên. Từ 1/12/2026 cứ cách một ngày trang hiện một fact nổi bật theo thứ tự `h`; khi bấm "Ngày mai" chúng đứng ở tờ thứ 1, 3, 5…; khi "Bóc thêm" chúng có khả năng ra gấp 4 lần
 - `q` (không bắt buộc): câu đố vui hiện trước fact, dạng `{"q":"Câu hỏi?","o":["Đáp án A","Đáp án B","Đáp án C"],"k":2}`, trong đó `k` là vị trí đáp án đúng (0, 1 hoặc 2)
 
 Sửa ngay trên GitHub (bấm biểu tượng bút chì) rồi bấm **Commit changes**. Trang web sẽ tự cập nhật sau khoảng 1 phút.
