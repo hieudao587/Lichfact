@@ -333,9 +333,40 @@ const ART = {
   bubble: `<path class="f-sky" d="M18 24 H102 Q108 24 108 30 V76 Q108 82 102 82 H52 L32 102 L36 82 H18 Q12 82 12 76 V30 Q12 24 18 24Z"/><text class="txt" x="60" y="62" text-anchor="middle">à á ả</text>`,
   letters: `<rect class="f-pink" x="12" y="60" width="40" height="40" rx="6"/><rect class="f-sky" x="66" y="60" width="40" height="40" rx="6"/><rect class="f-sun" x="38" y="14" width="40" height="40" rx="6"/>
     <text class="txt big" x="58" y="45" text-anchor="middle">A</text><text class="txt big" x="32" y="91" text-anchor="middle">Ă</text><text class="txt big" x="86" y="91" text-anchor="middle">Â</text>`,
+  // Âm nhạc, thể thao, nghệ thuật, toán, thế giới, đồ chơi
+  note: `${spark(100, 96, .7)}${spark(18, 22, .6)}<path d="M50 86 V30 M96 76 V20"/><path class="f-dark" d="M50 28 L96 18 V32 L50 42Z"/>
+    <ellipse class="f-sky" cx="38" cy="88" rx="14" ry="11" transform="rotate(-20 38 88)"/><ellipse class="f-sky" cx="84" cy="78" rx="14" ry="11" transform="rotate(-20 84 78)"/>
+    ${eyes(33, 43, 86, 2.6)}${smile(38, 92, 3)}${eyes(79, 89, 76, 2.6)}${smile(84, 82, 3)}`,
+  guitar: `<rect class="f-brown" x="52" y="2" width="18" height="14" rx="3"/><rect class="f-brown" x="56" y="12" width="10" height="44" rx="2"/>
+    <path class="f-sun" d="M61 50 C44 46 34 58 40 70 C28 76 26 98 44 106 C54 110 68 110 78 106 C96 98 94 76 82 70 C88 58 78 46 61 50Z"/>
+    <circle class="f-dark" cx="61" cy="86" r="8"/><rect class="f-brown" x="50" y="98" width="22" height="5" rx="2"/><path class="thin" d="M59 12 V98 M63 12 V98"/>${eyes(48, 74, 66, 3.5)}${blush(42, 80, 74)}`,
+  ball: `<path class="steam" d="M4 48 H14 M2 60 H12 M4 72 H14"/><circle class="f-paper" cx="62" cy="60" r="42"/>
+    <path class="f-dark" d="M62 18 L71 25 L67 34 L57 34 L53 25Z M22 58 L30 52 L37 60 L33 69 L24 69Z M102 58 L94 52 L87 60 L91 69 L100 69Z M38 94 L46 89 L53 97 L48 103 L40 101Z M86 94 L78 89 L71 97 L76 103 L84 101Z"/>
+    ${face(52, 72, 60)}`,
+  trophy: `${spark(100, 14, .8)}${spark(18, 20, .6)}<path d="M36 30 C16 30 16 58 40 60 M84 30 C104 30 104 58 80 60"/><path class="f-sun" d="M34 20 H86 V44 C86 64 74 74 60 74 C46 74 34 64 34 44Z"/>
+    <path class="f-sun" d="M54 74 H66 V88 H54Z"/><rect class="f-brown" x="36" y="88" width="48" height="16" rx="3"/>${face(50, 70, 42)}`,
+  palette: `<path class="f-sand" d="M60 16 C30 16 10 38 12 62 C14 88 40 106 64 102 C76 100 78 90 72 84 C66 78 70 70 80 70 H90 C102 70 110 60 108 48 C104 30 86 16 60 16Z"/>
+    <circle class="f-red" cx="38" cy="42" r="7"/><circle class="f-sun" cx="62" cy="32" r="7"/><circle class="f-sky" cx="86" cy="42" r="7"/><circle class="f-leaf" cx="30" cy="68" r="7"/>
+    ${eyes(50, 68, 58, 4)}${smile(59, 66, 5)}${blush(42, 76, 66)}`,
+  film: `<rect class="f-dark" x="18" y="48" width="84" height="58" rx="5"/><path class="f-paper" d="M16 32 L98 16 L102 32 L20 48Z"/><path class="stripe" d="M36 29 L44 42 M56 25 L64 38 M76 21 L84 34"/>
+    <circle class="f-paper nos" cx="46" cy="74" r="9"/><circle class="f-paper nos" cx="74" cy="74" r="9"/>${eyes(46, 74, 75, 4.5)}<path d="M52 90 Q60 96 68 90" style="stroke:var(--paper)"/>`,
+  dice: `<g transform="rotate(-8 60 60)"><rect class="f-paper" x="22" y="22" width="76" height="76" rx="14"/>
+    <circle class="f-red nos" cx="38" cy="38" r="6"/><circle class="f-red nos" cx="82" cy="38" r="6"/><circle class="f-red nos" cx="38" cy="82" r="6"/><circle class="f-red nos" cx="82" cy="82" r="6"/>
+    ${eyes(52, 68, 58)}${smile(60, 68, 5)}</g>${spark(106, 18, .7)}`,
+  numbers: `<rect class="f-sky" x="12" y="60" width="40" height="40" rx="6"/><rect class="f-pink" x="66" y="60" width="40" height="40" rx="6"/><rect class="f-sun" x="38" y="14" width="40" height="40" rx="6"/>
+    <text class="txt big" x="58" y="45" text-anchor="middle">1</text><text class="txt big" x="32" y="91" text-anchor="middle">2</text><text class="txt big" x="86" y="91" text-anchor="middle">3</text>`,
+  flag: `<path d="M26 110 V14"/><path d="M12 110 H40"/><circle class="f-sun" cx="26" cy="11" r="5"/>
+    <path class="f-sky" d="M28 20 C48 12 62 28 82 20 C90 17 96 18 102 20 V64 C82 56 66 72 46 64 C38 61 32 62 28 64Z"/>${face(56, 74, 40, 4)}${spark(104, 96, .7)}`,
+  kite: `<path class="steam" d="M60 96 Q36 108 10 114"/><path class="ribbon" d="M60 96 C48 104 72 108 62 118"/><path class="f-sun" d="M52 104 l8 -4 v8z M64 110 l8 -4 v8z"/>
+    <path class="f-red" d="M60 8 L96 52 L60 96 L24 52Z"/><path class="thin" d="M60 8 V96 M24 52 H96"/>${face(50, 70, 46, 4)}`,
+  puzzle: `<path class="f-leaf" d="M28 32 H48 a10 10 0 1 1 20 0 H90 V52 a10 10 0 1 1 0 20 V94 H28 V74 a10 10 0 1 0 0 -20Z"/>${face(50, 68, 60)}${spark(104, 20, .7)}`,
+  robot: `<path d="M60 22 V12"/><circle class="f-red" cx="60" cy="9" r="5"/><rect class="f-sky" x="21" y="36" width="9" height="16" rx="3"/><rect class="f-sky" x="90" y="36" width="9" height="16" rx="3"/>
+    <rect class="f-gray" x="30" y="22" width="60" height="46" rx="10"/><rect class="f-paper" x="38" y="30" width="44" height="26" rx="8"/>${eyes(51, 69, 43, 4)}${smile(60, 61, 4)}
+    <rect class="f-sky" x="38" y="72" width="44" height="34" rx="8"/><circle class="f-sun" cx="60" cy="89" r="6"/>`,
 };
 const DEFAULT_ART = { "Động vật": "octopus", "Vũ trụ": "planet", "Cơ thể": "heart", "Lịch sử": "scroll", "Việt Nam": "hat",
-  "Ngôn ngữ": "bubble", "Khoa học": "flask", "Thực vật": "sprout", "Thực phẩm": "bowl" };
+  "Ngôn ngữ": "bubble", "Khoa học": "flask", "Thực vật": "sprout", "Thực phẩm": "bowl",
+  "Âm nhạc": "note", "Thể thao": "ball", "Nghệ thuật": "palette", "Toán học": "numbers", "Thế giới": "flag", "Đồ chơi & trò chơi": "dice" };
 
 // ───────── Lời chúc ─────────
 const WISHES = [
