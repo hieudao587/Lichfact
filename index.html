@@ -625,13 +625,19 @@ function buildOrder(facts, seed = 20261130) {
 
 function dayNumber(d) { return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); }
 const mod = (a, n) => ((a % n) + n) % n;
-// Fact "nổi bật" (trường h trong facts.json, xếp theo thứ tự h): từ 1/12/2026 cứ cách một ngày hiện một fact
+// Fact "nổi bật" (trường h trong facts.json, xếp theo thứ tự h): từ 1/12/2026 thỉnh thoảng hiện một fact,
+// cách nhau không đều (4 đến 9 ngày) để trông tự nhiên
 let HOT = [];
 const HOT_START = Date.UTC(2026, 11, 1) / 86400000;
+const HOT_GAPS = [0, 6, 4, 8, 5, 7, 9, 4, 6, 8, 5, 7, 6, 9];
+const hotDays = new Map();
+function planHot() {
+  hotDays.clear();
+  let day = HOT_START;
+  HOT.forEach((idx, n) => { day += n < HOT_GAPS.length ? HOT_GAPS[n] : 7; hotDays.set(day, idx); });
+}
 function factForDay(n) {
-  const k = n - HOT_START;
-  if (k >= 0 && k % 2 === 0 && k / 2 < HOT.length) return HOT[k / 2];
-  return ORDER[mod(n, ORDER.length)];
+  return hotDays.has(n) ? hotDays.get(n) : ORDER[mod(n, ORDER.length)];
 }
 function todayIndex() { return factForDay(dayNumber(new Date())); }
 
@@ -651,12 +657,13 @@ function baseShuffle() {
   }
   NAV = ORDER.filter(i => i !== t);
 }
-// Khi bấm "Ngày mai": fact nổi bật đứng ở tờ thứ 1, 3, 5...
+// Khi bấm "Ngày mai": thỉnh thoảng mới gặp fact nổi bật, cách nhau ngẫu nhiên 4 đến 8 tờ
 function reshuffle() {
   baseShuffle();
   const t = todayIndex(), hot = HOT.filter(i => i !== t);
   NAV = NAV.filter(i => !hot.includes(i));
-  hot.forEach((h, n) => NAV.splice(Math.min(n * 2, NAV.length), 0, h));
+  let pos = 2 + Math.floor(Math.random() * 4);
+  hot.forEach(h => { NAV.splice(Math.min(pos, NAV.length), 0, h); pos += 4 + Math.floor(Math.random() * 5); });
 }
 function factAt(k) {
   if (k === 0) return todayIndex();
@@ -711,7 +718,7 @@ $("today").onclick = () => flip(() => { offset = 0; randomIndex = null; reshuffl
 $("random").onclick = () => FACTS.length && flip(() => {
   if (seen.size >= FACTS.length) seen.clear();
   const pool = FACTS.map((_, i) => i).filter(i => !seen.has(i));
-  pool.push(...pool.filter(i => FACTS[i].h).flatMap(i => [i, i, i])); // fact nổi bật: khả năng ra gấp 4 lần
+  pool.push(...pool.filter(i => FACTS[i].h)); // fact nổi bật: khả năng ra gấp 2 lần
   randomIndex = pool[Math.floor(Math.random() * pool.length)];
 });
 // ───────── Đố vui ─────────
@@ -805,6 +812,7 @@ fetch("facts.json").then(r => r.json()).then(data => {
   FACTS = data;
   ORDER = buildOrder(FACTS);
   HOT = FACTS.map((f, i) => f.h ? i : -1).filter(i => i >= 0).sort((a, b) => FACTS[a].h - FACTS[b].h);
+  planHot();
   reshuffle();
   render();
 }).catch(() => { $("fact").textContent = "Chưa tải được kho fact. Bạn thử tải lại trang nhé."; });
