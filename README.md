@@ -8,7 +8,7 @@ Trang web dạng tờ lịch bóc: mỗi ngày một fun fact tiếng Việt, k�
 |---|---|
 | `index.html` | Toàn bộ giao diện, hình vẽ và lời chúc |
 | `facts.json` | Kho fact, mỗi dòng một fact |
-| `og-2.png` | Ảnh xem trước khi gửi link qua Zalo, Facebook |
+| `og-3.png` | Ảnh xem trước khi gửi link qua Zalo, Facebook |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Biểu tượng trên tab trình duyệt và màn hình chính điện thoại |
 
 ## Thêm hoặc sửa fact
