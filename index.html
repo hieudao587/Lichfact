@@ -679,7 +679,8 @@ let FACTS = [], ORDER = [];
 let offset = 0, randomIndex = null;
 let curIndex = -1;
 const answered = new Map(); // fact đã trả lời đố vui: chỉ số -> lựa chọn (-1 là bỏ qua)
-const seen = new Set(); // fact đã hiện trong lần mở trang này
+const seen = new Set();
+let extraWish = null; // lời chúc riêng cho mỗi lần "Bóc thêm một tờ" // fact đã hiện trong lần mở trang này
 
 // Xáo trộn cố định (cùng một thứ tự cho mọi người), rồi tách các fact cùng chủ đề hoặc cùng hình ra xa nhau.
 function buildOrder(facts, seed = 20261130) {
@@ -763,8 +764,9 @@ function render() {
   $("holiday").hidden = !hol.length;
   $("holiday").textContent = hol.map(h => h.n).join(" · ");
   sheet.classList.toggle("festive", hol.length > 0);
-  $("wish").textContent = hol.length ? hol[0].w : wishFor(d);
-  $("wishLabel").textContent = hol.length ? "Lời chúc ngày lễ" : "Lời chúc hôm nay";
+  const useExtra = randomIndex !== null && extraWish;
+  $("wish").textContent = useExtra ? extraWish : hol.length ? hol[0].w : wishFor(d);
+  $("wishLabel").textContent = useExtra ? "Lời chúc hôm nay" : hol.length ? "Lời chúc ngày lễ" : "Lời chúc hôm nay";
   $("today").disabled = offset === 0 && randomIndex === null;
   $("status").textContent = "";
   if (!FACTS.length) return;
@@ -799,6 +801,8 @@ $("random").onclick = () => FACTS.length && flip(() => {
   const pool = FACTS.map((_, i) => i).filter(i => !seen.has(i));
   pool.push(...pool.filter(i => FACTS[i].h)); // fact nổi bật: khả năng ra gấp 2 lần
   randomIndex = pool[Math.floor(Math.random() * pool.length)];
+  const cur = $("wish").textContent;
+  do { extraWish = WISHES[Math.floor(Math.random() * WISHES.length)]; } while (extraWish === cur);
 });
 // ───────── Đố vui ─────────
 const PRAISE = [
